@@ -26,6 +26,23 @@
 <script>
   // Visit notification: one beacon per browser session, sent to /api/visit (emails the site owner).
   // Visit the site once with ?me=1 to stop notifications for your own browser (?me=0 to undo).
+  // A ?src= tag (or utm_source / utm_campaign) says which post or application a visit came from.
+  // It is read once, then removed from the address bar so a copied link doesn't carry it.
+  (function () {
+    try {
+      var p = new URLSearchParams(location.search);
+      var src = p.get('src') || [p.get('utm_source'), p.get('utm_campaign')].filter(Boolean).join('-');
+      if (src) sessionStorage.setItem('visitSrc', src);
+      var changed = false;
+      ['src', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (k) {
+        if (p.has(k)) { p.delete(k); changed = true; }
+      });
+      if (changed && history.replaceState) {
+        var qs = p.toString();
+        history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
+      }
+    } catch (e) {}
+  })();
   (function () {
     try {
       var q = new URLSearchParams(location.search).get('me');
@@ -38,6 +55,7 @@
       var data = JSON.stringify({
         path: location.pathname + location.hash,
         referrer: document.referrer,
+        src: sessionStorage.getItem('visitSrc') || '',
         screen: screen.width + '×' + screen.height,
         language: navigator.language,
         timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone

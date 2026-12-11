@@ -2,9 +2,8 @@
 // Cron runs at 04:00 and 05:00 UTC (see vercel.json); only the run that lands in the
 // 9pm Los Angeles hour sends, so the time stays 9pm across daylight saving changes.
 
-const { PENDING_KEY, redis, esc, sendEmail } = require('./_lib');
+const { PENDING_KEY, TZ, classifySource, redis, esc, sendEmail } = require('./_lib');
 
-const TZ = 'America/Los_Angeles';
 const laHour = (d = new Date()) => Number(new Intl.DateTimeFormat('en-US', { timeZone: TZ, hour: 'numeric', hourCycle: 'h23' }).format(d));
 const laTime = (ms) => new Date(ms).toLocaleTimeString('en-US', { timeZone: TZ, hour: 'numeric', minute: '2-digit' });
 const laDate = (d = new Date()) => d.toLocaleDateString('en-US', { timeZone: TZ, weekday: 'long', month: 'long', day: 'numeric' });
@@ -15,9 +14,10 @@ function topCounts(items, n = 5) {
   return [...m.entries()].sort((a, b) => b[1] - a[1]).slice(0, n);
 }
 
-function sourceOf(ref) {
-  if (!ref) return 'Direct / unknown';
-  try { return new URL(ref).hostname.replace(/^www\./, ''); } catch { return ref; }
+function sourceOf(v) {
+  const s = classifySource(v.referrer, v.src);
+  if (s.startsWith('tag:')) return `Link tag: ${s.slice(4)}`;
+  return s === 'ref:direct' ? 'Direct / unknown' : s.slice(4);
 }
 
 function renderDigest(visits) {
@@ -29,7 +29,7 @@ function renderDigest(visits) {
       <td style="white-space:nowrap;vertical-align:top">${esc(laTime(v.ts))}</td>
       <td style="vertical-align:top">${esc(place(v))}</td>
       <td style="vertical-align:top">${esc(`${v.device} · ${v.os} · ${v.browser}`)}<br><span style="color:#6c6153;font-size:12px">${esc(v.screen || '')} ${esc(v.language || '')}</span></td>
-      <td style="vertical-align:top">${esc(sourceOf(v.referrer))}<br><span style="color:#6c6153;font-size:12px">${esc(v.path)}</span></td>
+      <td style="vertical-align:top">${esc(sourceOf(v))}<br><span style="color:#6c6153;font-size:12px">${esc(v.path)}</span></td>
       <td style="vertical-align:top;color:#6c6153;font-size:12px">${esc(v.ip)}</td>
     </tr>`).join('');
 
@@ -39,7 +39,7 @@ function renderDigest(visits) {
       <p style="margin:0 0 16px;color:#6c6153">${esc(laDate())} · visits since the last digest (9pm–9pm Pacific)</p>
       <p style="margin:0 0 6px"><strong>${visits.length}</strong> visit${visits.length === 1 ? '' : 's'}</p>
       <p style="margin:0 0 6px"><strong>Top locations:</strong> ${list(topCounts(visits.map((v) => [v.city, v.country].filter(Boolean).join(', '))))}</p>
-      <p style="margin:0 0 6px"><strong>Top sources:</strong> ${list(topCounts(visits.map((v) => sourceOf(v.referrer))))}</p>
+      <p style="margin:0 0 6px"><strong>Top sources:</strong> ${list(topCounts(visits.map((v) => sourceOf(v))))}</p>
       <p style="margin:0 0 16px"><strong>Devices:</strong> ${list(topCounts(visits.map((v) => v.device)))}</p>
       <table cellpadding="6" style="border-collapse:collapse;width:100%;font-size:13px">
         <tr style="text-align:left;color:#6c6153"><th>Time (PT)</th><th>Location</th><th>Device</th><th>Source · Page</th><th>IP</th></tr>
