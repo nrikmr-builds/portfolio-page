@@ -49,7 +49,7 @@
     } catch (e) {}
   })();
 </script>
-<title>Nripesh Kumar — Product Manager</title>
+<title>Nripesh Kumar | Product Manager</title>
 <meta name="description" content="Portfolio of Nripesh Kumar: Senior Software Engineer at Visa turned UCLA Anderson MBA candidate. Helped launch Visa's B2B virtual card platform; builds AI prototypes for payments and enterprise workflows, each with a live demo and code.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -278,9 +278,6 @@
 
   /* ── SECTION WRAPPER ── */
   section { padding: 88px 48px; border-bottom: 1px solid var(--border); }
-  .section-head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 48px; }
-  .section-head .eyebrow { white-space: nowrap; }
-  .section-head::after { content: ''; flex: 1; height: 1px; background: var(--border); }
 
   /* ── ABOUT ── */
   .about-grid {
@@ -566,6 +563,62 @@
     *, *::before, *::after { animation: none !important; transition: none !important; }
     html { scroll-behavior: auto; }
   }
+
+  /* ── SKILLS ── */
+  .skills-title { font-family:'Instrument Sans',sans-serif; font-size:clamp(28px,3.4vw,42px); font-weight:800; letter-spacing:-0.02em; margin:-24px 0 28px; }
+  .skills-grid { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:20px; max-width:1180px; }
+  .skill-box { border:1px solid var(--border); border-radius:var(--radius-lg); padding:24px; background:color-mix(in srgb, var(--tint) 10%, var(--surface)); }
+  .box-ai { --tint:#d97757; } .box-pm { --tint:#4b7bec; } .box-eng { --tint:#3aa981; } .box-data { --tint:#8e6fd8; } .box-skills { --tint:#c2551c; max-width:1180px; }
+  .box-skills ul { grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); }
+  .box-ai { grid-column:span 4; } .box-pm { grid-column:span 2; }
+  .box-pm ul { grid-template-columns:1fr; } .box-pm li { padding:14px 12px; } .box-eng { grid-column:span 4; } .box-data { grid-column:span 2; }
+  .skill-box h3 { font-family:'Instrument Sans',sans-serif; font-size:19px; margin-bottom:16px; }
+  .skill-box ul { list-style:none; display:grid; grid-template-columns:repeat(auto-fill,minmax(165px,1fr)); gap:10px; }
+  .skill-box li { display:flex; align-items:center; gap:10px; padding:8px 10px 8px 8px; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-md); font-size:13.5px; font-weight:500; line-height:1.3; }
+  .skill-icon { flex:none; width:36px; height:36px; border-radius:10px; background:#fff; border:1px solid #e7dfcd; display:flex; align-items:center; justify-content:center; }
+  .skill-icon svg { width:19px; height:19px; }
+  .box-data ul { grid-template-columns:1fr; }
+  .box-data li { padding:14px 12px; }
+  @media (max-width:980px) { .box-ai, .box-pm, .box-eng, .box-data { grid-column:1 / -1; } }
+
+  /* ── PROJECT CARDS ── */
+  .proj-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:22px; max-width:1180px; }
+  .proj-card { display:flex; flex-direction:column; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-lg); overflow:hidden; color:var(--text); text-decoration:none; transition:transform .2s, box-shadow .2s; }
+  .proj-card:hover, .proj-card:focus-visible { transform:translateY(-3px); box-shadow:var(--shadow-lg); }
+  .proj-thumb { display:block; aspect-ratio:16/9; overflow:hidden; border-bottom:1px solid var(--border); background:#fff; }
+  .proj-thumb img { width:100%; height:100%; object-fit:cover; object-position:top; display:block; }
+  .proj-figure { height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; background:var(--text); color:var(--bg); }
+  .proj-figure b { font-family:'Instrument Sans',sans-serif; font-size:44px; }
+  .proj-body { display:flex; flex-direction:column; gap:8px; padding:20px; flex:1; font-size:14px; color:var(--text-muted); }
+  .proj-body .case-status { margin:0; }
+  .proj-body strong { font-family:'Instrument Sans',sans-serif; font-size:19px; color:var(--text); }
+  .proj-body em { margin-top:auto; padding-top:6px; font-style:normal; font-weight:600; color:var(--accent); }
+  .proj-dialog { margin:auto; width:min(860px,calc(100% - 24px)); max-height:90vh; overflow:auto; padding:0; border:1px solid var(--border); border-radius:var(--radius-lg); background:var(--surface); color:var(--text); }
+  .proj-dialog::backdrop { background:rgba(0,0,0,.55); }
+  .proj-dialog .case-card { grid-template-columns:1fr; gap:24px; border:0; padding:28px; }
+  .proj-dialog .case-card:hover { transform:none; box-shadow:none; }
+  .proj-close { position:sticky; top:12px; float:right; margin:12px 12px -48px 0; z-index:2; width:36px; height:36px; border-radius:50%; border:1px solid var(--border); background:var(--surface); color:var(--text); font-size:20px; cursor:pointer; }
+  body:has(dialog[open]) { overflow:hidden; }
+  .proj-dialog .case-preview { width:100%; max-width:480px; margin:0 auto; }
+
+  /* ── PUBLICATIONS ── */
+  .pub-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; max-width:1180px; }
+  .pub-card { display:flex; flex-direction:column; gap:10px; padding:24px; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-lg); color:var(--text-muted); text-decoration:none; font-size:13.5px; transition:transform .2s, box-shadow .2s; }
+  .pub-card:hover, .pub-card:focus-visible { transform:translateY(-3px); box-shadow:var(--shadow-lg); }
+  .pub-card strong { font-family:'Instrument Sans',sans-serif; font-size:18px; line-height:1.3; color:var(--text); }
+  .pub-foot { margin-top:auto; padding-top:8px; display:flex; justify-content:space-between; gap:12px; }
+  .pub-foot b { font-weight:600; color:var(--text); } .pub-foot em { font-style:normal; font-weight:600; color:var(--accent); }
+  @media (max-width:760px) { .pub-grid { grid-template-columns:1fr; } }
+
+  .section-title { font-family:'Instrument Sans',sans-serif; font-size:clamp(28px,3.4vw,42px); font-weight:800; line-height:1.12; letter-spacing:-0.02em; margin-bottom:32px; }
+  .strip-title { grid-column:1 / -1; margin-bottom:0; }
+  .edu-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; max-width:1180px; }
+  .edu-card { display:flex; flex-direction:column; gap:18px; padding:26px; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-lg); }
+  .edu-card .exp-period { margin-bottom:4px; }
+  .edu-card .exp-bullets { padding-top:18px; border-top:1px solid var(--border); }
+  @media (max-width:980px) { .edu-grid { grid-template-columns:1fr; } }
+  .about-headline { font-size:22px; line-height:1.35; }
+  .contact-headline { font-size:22px; line-height:1.35; margin-bottom:10px; }
 </style>
 </head>
 <body>
@@ -581,6 +634,7 @@
       <li><a href="#projects">Projects</a></li>
       <li><a href="#experience">Experience</a></li>
       <li><a href="#education">Education</a></li>
+      <li><a href="#publications">Publications</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
     <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" type="button">
@@ -604,13 +658,12 @@
     <a href="#projects" class="btn btn-primary">View Projects</a>
     <a href="Nripesh_Kumar_MBA.pdf" download class="btn btn-outline">Download Résumé ↓</a>
   </div>
-  <p class="hero-footnote">Merit Fellowship Awardee · 3 AI prototypes built solo, each with a live demo and code</p>
   </div>
 </section>
 
 <!-- STAT STRIP -->
 <section class="stat-strip" style="padding-top:64px;">
-  <p class="eyebrow">By the numbers</p>
+  <h2 class="section-title strip-title">By the numbers</h2>
   <div class="strip-stat">
     <div class="strip-num">4+</div>
     <div class="strip-label">Years in fintech engineering</div>
@@ -631,11 +684,11 @@
 
 <!-- ABOUT -->
 <section id="about">
-  <div class="section-head"><p class="eyebrow">About</p></div>
+  <h2 class="section-title">About me</h2>
   <div class="about-grid">
-    <h2 class="about-headline">Engineer who thinks in products. Builder who ships.</h2>
+    <h3 class="about-headline">Engineer who thinks in products. Builder who ships.</h3>
     <div class="about-body">
-      <p>I spent four years as a Senior Software Engineer at <strong>Visa</strong>, helping launch Visa Accounts Receivable Manager (V-ARM) — Visa's B2B virtual card payments platform.</p>
+      <p>I spent four years as a Senior Software Engineer at <strong>Visa</strong>, helping launch Visa Accounts Receivable Manager (V-ARM), Visa's B2B virtual card payments platform.</p>
       <p>Before that, I earned an <strong>M.S. in Computer Science (ML specialization) from Columbia University</strong> and a <strong>B.Tech. in CS from NIT Trichy</strong>. I'm now at <strong>UCLA Anderson's MBA program</strong> to make the full transition into product management.</p>
       <p>Now I build <strong>AI prototypes for payments and enterprise workflows</strong>, each with a live demo and code. For each one I write down the calls that matter in AI products: which model and why, what it costs, how sure it has to be before anyone acts on it, and what a person still owns.</p>
     </div>
@@ -645,201 +698,22 @@
 <!-- PROJECTS -->
 <section id="projects">
   <div class="section-intro">
-    <h2>Products I've built — from problem to shipped solution</h2>
-    <p>Each case study shows the user problem, the product calls I made, and the result. The first is V-ARM, which I helped launch as an engineer at Visa. The next three are AI prototypes I built solo, with live demos and code. The last is a team build for a case competition, where the AI is simulated.</p>
+    <h2>Products I've built, from problem to shipped solution</h2>
+    <p>Open a card to see the user problem, the product calls I made, and the result. The first is V-ARM, which I helped launch as an engineer at Visa. The next three are AI prototypes I built solo, with live demos and code. The last is a team build for a case competition, where the AI is simulated.</p>
   </div>
 
-  <div class="case-list">
-
-    <!-- Case 1: V-ARM -->
-    <div class="case-card">
-      <div class="case-preview">
-        <div class="spotlight-panel">
-          <p class="spotlight-eyebrow">V-ARM (Visa AR Manager) · Visa's B2B virtual card payments platform</p>
-          <div class="spotlight-figure">
-            <div class="spotlight-num">$17.8M</div>
-            <div class="spotlight-cap">in virtual card transaction volume, V-ARM's first month</div>
-          </div>
-          <div class="spotlight-grid">
-            <div class="strip-stat">
-              <div class="strip-num">50%</div>
-              <div class="strip-label">less localization effort</div>
-            </div>
-            <div class="strip-stat">
-              <div class="strip-num">3 mo</div>
-              <div class="strip-label">to full capability</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="case-details">
-        <div>
-          <span class="case-status"><span class="status-dot"></span>Shipped @ Visa</span>
-          <h3 class="case-title">V-ARM (Visa AR Manager) — B2B Virtual Card Payments</h3>
-          <p class="case-tagline">Commercial Money Movement Solutions · translated product requirements into the integration contracts and APIs that launched V-ARM.</p>
-        </div>
-        <div class="case-framework">
-          <div class="step outcome"><div class="step-label">Problem</div><p>Launching a B2B virtual card platform meant turning issuing and acquiring bank requirements into integration contracts and APIs that issuers, processors, and engineering could build against — while two separate schedule risks threatened the launch date.</p></div>
-          <div class="step"><div class="step-label">Solution</div><p>Flagged a 20% throughput loss early enough to ship a phased MVP on time, then recovered a one-month security delay by restructuring sequential work into parallel execution across Engineering and Cybersecurity. Later rebuilt localization as a configuration-driven framework to unlock the European launch.</p></div>
-          <div class="step outcome"><div class="step-label">Outcome</div><p>$17.8M in first-month virtual card volume · on-time launch despite two schedule risks · 2 new markets with zero code changes</p></div>
-        </div>
-        <div class="case-metrics">
-          <div class="case-metric"><div class="num">$17.8M</div><div class="desc">FIRST-MONTH VOLUME</div></div>
-          <div class="case-metric"><div class="num">50%</div><div class="desc">LESS LOCALIZATION EFFORT</div></div>
-          <div class="case-metric"><div class="num">3 mo</div><div class="desc">TO FULL CAPABILITY</div></div>
-        </div>
-        <div class="case-insight"><div><strong>PM insight:</strong> Owned the requirements-to-API translation layer end-to-end, and protected the launch date twice — by catching risk early, and by renegotiating how the team would deliver, not whether.</div></div>
-        <div class="case-tags">
-          <span class="tag">Enterprise B2B</span>
-          <span class="tag">Fintech</span>
-          <span class="tag">API Design</span>
-          <span class="tag">Cross-functional Leadership</span>
-          <a class="tag tag-link" href="https://usa.visa.com/about-visa/newsroom/press-releases.releaseId.20026.html" target="_blank" rel="noopener">Visa press release ↗</a>
-          <a class="tag tag-link" href="https://developer.visa.com/docs/visa-ar-manager" target="_blank" rel="noopener">Developer docs ↗</a>
-        </div>
-      </div>
-    </div>
-
-    <!-- Case 2: Dispute Classifier -->
-    <div class="case-card">
-      <div class="case-preview">
-        <img src="dispute-classifier-demo.gif" alt="B2B Payments Dispute Classifier Demo" class="case-gif">
-      </div>
-      <div class="case-details">
-        <div>
-          <span class="case-status"><span class="status-dot"></span>Self-built · Shipped</span>
-          <h3 class="case-title">B2B Payments Dispute Classifier</h3>
-          <p class="case-tagline">Triage assistant for bank dispute analysts — AI that recommends, never decides alone.</p>
-        </div>
-        <div class="case-framework">
-          <div class="step"><div class="step-label">Problem</div><p>Dispute analysts read unstructured dispute text and cross-reference resolution playbooks case by case, and different analysts classify the same dispute differently. My sizing: 5,000 disputes a month at 20 minutes each is about $125K a month in analyst time for a mid-size bank.</p></div>
-          <div class="step"><div class="step-label">Solution</div><p>Built a triage assistant that classifies a dispute into 5 categories, suggests a resolution path, and flags possible regulatory review. The model returns a score, but the tiers are set in code, not by the model: HIGH at 90%+, MEDIUM at 75–89%, LOW below 75%. The prompt defines what evidence earns each band. Every result goes to an analyst, and LOW cases are marked for mandatory full review.</p></div>
-          <div class="step outcome"><div class="step-label">Outcome</div><p>≤15 seconds per case across 30 timed test disputes · one pass returns category, reasoning, resolution path, and regulatory flag · the analyst makes every call</p></div>
-        </div>
-        <div class="case-metrics">
-          <div class="case-metric"><div class="num">3-tier</div><div class="desc">THRESHOLDS SET IN CODE</div></div>
-          <div class="case-metric"><div class="num">$125K</div><div class="desc">EST. MONTHLY ANALYST COST</div></div>
-          <div class="case-metric"><div class="num">≤15s</div><div class="desc">PER CASE, 30 TIMED TEST DISPUTES</div></div>
-        </div>
-        <div class="case-insight"><div><strong>PM insight:</strong> The real product call is where to draw the lines. A model that's right most of the time needs a different workflow than one that's almost always right, so the thresholds live in code where I can tune them against test cases, and the prompt spells out what earns each band. Known weak spots, like novel scams and contradictory evidence, are listed in the README instead of hidden.</div></div>
-        <div class="case-tags">
-          <span class="tag">Next.js</span>
-          <span class="tag">Gemini API</span>
-          <span class="tag">TypeScript</span>
-          <span class="tag">Tailwind CSS</span>
-          <a class="tag tag-link" href="https://payment-dispute-classifier.vercel.app" target="_blank" rel="noopener">Live demo ↗</a>
-          <a class="tag tag-link" href="https://github.com/nrikmr-builds/payment-dispute-classifier" target="_blank" rel="noopener">GitHub ↗</a>
-        </div>
-      </div>
-    </div>
-
-    <!-- Case 3: Payment Parser -->
-    <div class="case-card">
-      <div class="case-preview">
-        <img src="payment-parser-demo.gif" alt="Payment Instruction Parser Demo" class="case-gif">
-      </div>
-      <div class="case-details">
-        <div>
-          <span class="case-status"><span class="status-dot"></span>Self-built · Shipped</span>
-          <h3 class="case-title">Payment Instruction Parser</h3>
-          <p class="case-tagline">Extracts structured payment data from messy .txt and .eml emails with confidence scores.</p>
-        </div>
-        <div class="case-framework">
-          <div class="step"><div class="step-label">Problem</div><p>Finance teams receive payment instructions through messy email threads, forwarded invoices, and informal reminders — manual extraction risks missing due dates, vendors, or payment methods.</p></div>
-          <div class="step"><div class="step-label">Solution</div><p>Built a finance tool that accepts email uploads, extracts structured payment instructions via LLM structured outputs, and stores results in PostgreSQL for review and audit.</p></div>
-          <div class="step outcome"><div class="step-label">Outcome</div><p>Reduces manual data entry · handles multiple payments per email · audit-ready extraction history</p></div>
-        </div>
-        <div class="case-metrics">
-          <div class="case-metric"><div class="num">Per payment</div><div class="desc">CONFIDENCE + SOURCE EXCERPT</div></div>
-          <div class="case-metric"><div class="num">Multi</div><div class="desc">PAYMENTS PER EMAIL</div></div>
-          <div class="case-metric"><div class="num">10</div><div class="desc">MESSY SAMPLE EMAILS IN THE REPO</div></div>
-        </div>
-        <div class="case-insight"><div><strong>PM insight:</strong> Rooted in email-parsing work on V-ARM at Visa. I wrote up the model-vs-rules trade-off, including the added cost and latency per email, and chose a hybrid: the model extracts, plain code validates dates and payment methods, and every payment carries its source excerpt and a confidence score so a reviewer can check it.</div></div>
-        <div class="case-tags">
-          <span class="tag">Python</span>
-          <span class="tag">FastAPI</span>
-          <span class="tag">Streamlit</span>
-          <span class="tag">PostgreSQL</span>
-          <a class="tag tag-link" href="https://payment-instruction-parser.vercel.app" target="_blank" rel="noopener">Live demo ↗</a>
-          <a class="tag tag-link" href="https://github.com/nrikmr-builds/payment-instruction-parser" target="_blank" rel="noopener">GitHub ↗</a>
-          <a class="tag tag-link" href="https://github.com/nrikmr-builds/payment-instruction-parser/blob/main/docs/tradeoffs.md" target="_blank" rel="noopener">Trade-off write-up ↗</a>
-        </div>
-      </div>
-    </div>
-
-    <!-- Case 4: PRD Reviewer -->
-    <div class="case-card">
-      <div class="case-preview">
-        <img src="prd-reviewer-demo.gif" alt="PRD Quality Reviewer Demo" class="case-gif">
-      </div>
-      <div class="case-details">
-        <div>
-          <span class="case-status"><span class="status-dot"></span>Self-built · Shipped</span>
-          <h3 class="case-title">PRD Quality Reviewer</h3>
-          <p class="case-tagline">Scores a PRD (pasted, or uploaded as PDF, DOCX, or Markdown) against the SMART framework, with reasoning and a suggested fix for each criterion.</p>
-        </div>
-        <div class="case-framework">
-          <div class="step"><div class="step-label">Problem</div><p>PRD quality varies widely, from precise, data-driven documents to vague wishlists. Unclear requirements turn into rework once engineering starts, and there's no fast, consistent first-pass check.</p></div>
-          <div class="step"><div class="step-label">Solution</div><p>Built a Gemini-based reviewer that scores a PRD 0–100 on each of the 5 SMART criteria and returns the reasoning and a suggested fix for each. Tested it on 5 sample PRDs written to range from poor to excellent.</p></div>
-          <div class="step outcome"><div class="step-label">Outcome</div><p>Per-criterion scores and fixes in seconds · live demo · 5 sample PRDs of known quality in the repo</p></div>
-        </div>
-        <div class="case-metrics">
-          <div class="case-metric"><div class="num">5</div><div class="desc">SMART CRITERIA</div></div>
-          <div class="case-metric"><div class="num">0→100</div><div class="desc">SCORE PER CRITERION</div></div>
-          <div class="case-metric"><div class="num">5</div><div class="desc">SAMPLE PRDS, POOR TO EXCELLENT</div></div>
-        </div>
-        <div class="case-insight"><div><strong>PM insight:</strong> A public, single-model take on a problem I worked on at Visa, where two other engineers and I built a 6-agent BRD review tool that cut review from 2 hours to 2 minutes. What carried over: the scoring rubric matters as much as the model.</div></div>
-        <div class="case-tags">
-          <span class="tag">Next.js</span>
-          <span class="tag">Gemini API</span>
-          <span class="tag">TypeScript</span>
-          <span class="tag">Tailwind CSS</span>
-          <a class="tag tag-link" href="https://prd-quality-reviewer.vercel.app" target="_blank" rel="noopener">Live demo ↗</a>
-          <a class="tag tag-link" href="https://github.com/nrikmr-builds/prd-quality-reviewer" target="_blank" rel="noopener">GitHub ↗</a>
-        </div>
-      </div>
-    </div>
-
-    <!-- Case 5: Product Intelligence Hub (case competition) -->
-    <div class="case-card">
-      <div class="case-preview">
-        <img src="intelligence-hub-demo.gif" alt="Product Intelligence Hub Demo" class="case-gif">
-      </div>
-      <div class="case-details">
-        <div>
-          <span class="case-status"><span class="status-dot"></span>Team build · PNC case competition</span>
-          <h3 class="case-title">Product Intelligence Hub</h3>
-          <p class="case-tagline">2026 Tepper Tech Innovation Challenge (CMU), sponsored by PNC · an AI decision-support tool for the Product Owners who run PNC's consumer deposit products.</p>
-        </div>
-        <div class="case-framework">
-          <div class="step"><div class="step-label">Problem</div><p>PNC asked MBA teams to design an AI-powered Product Ownership framework. Its deposit Product Owners must balance growth, risk, and compliance, with data spread across many systems. A PO tracking Checking, Savings, and CD KPIs can see a number is low, but not whether it's behind <em>pace</em>, by how much, or which customers could close the gap.</p></div>
-          <div class="step"><div class="step-label">Solution</div><p>Wrote the product spec and scaffolded the app around one shared data model, so every page derives status, gap, and opportunity from the same numbers. Built the Portfolio Overview: pace-based status, a prompt bar that turns plain-English questions into focused dashboards, and saved views. For the demo, the prompt bar runs on keyword rules so it works offline; a real model can replace one function without changing anything that calls it. A teammate built the per-product opportunity pages on top.</p></div>
-          <div class="step outcome"><div class="step-label">Outcome</div><p>Live demo on GitHub Pages · at-risk KPI flagged from pace (79.2% of expected) · segments sized from history, not guesses</p></div>
-        </div>
-        <div class="case-metrics">
-          <div class="case-metric"><div class="num">9</div><div class="desc">KPIS ACROSS 3 PRODUCTS</div></div>
-          <div class="case-metric"><div class="num">3-tier</div><div class="desc">PACE-BASED STATUS</div></div>
-          <div class="case-metric"><div class="num">0</div><div class="desc">BACKEND OR EXTERNAL APIS</div></div>
-        </div>
-        <div class="case-insight"><div><strong>PM insight:</strong> The brief stressed human oversight in a regulated bank, so the AI surfaces insights and the Product Owner decides. The spec banned prescriptive copy like "Recommended" or "You should", and kept three easily-confused numbers apart: pace gap, still needed, and incremental beyond current pace.</div></div>
-        <div class="case-tags">
-          <span class="tag">React</span>
-          <span class="tag">TypeScript</span>
-          <span class="tag">Vite</span>
-          <span class="tag">Tailwind CSS</span>
-          <a class="tag tag-link" href="https://nrikmr-builds.github.io/cmu-case-comp-2026/" target="_blank" rel="noopener">Live demo ↗</a>
-          <a class="tag tag-link" href="https://github.com/nrikmr-builds/cmu-case-comp-2026" target="_blank" rel="noopener">GitHub ↗</a>
-        </div>
-      </div>
-    </div>
-
-  </div>
+  <div class="proj-grid">
+  <a class="proj-card" href="#project-v-arm"><span class="proj-thumb"><span class="proj-figure"><b>$17.8M</b><small>first-month volume, V-ARM</small></span></span><span class="proj-body"><span class="case-status"><span class="status-dot"></span>Shipped @ Visa</span><strong>V-ARM</strong><span>APIs behind Visa’s B2B payments launch; $17.8M first-month volume across the product</span><em>View case study →</em></span></a>
+  <a class="proj-card" href="#project-dispute-classifier"><span class="proj-thumb"><img src="dispute-classifier-demo.gif" alt="" loading="lazy"></span><span class="proj-body"><span class="case-status"><span class="status-dot"></span>Self-built</span><strong>Dispute Classifier</strong><span>AI suggests, the analyst decides; ≤15s across 30 test disputes</span><em>View case study →</em></span></a>
+  <a class="proj-card" href="#project-payment-parser"><span class="proj-thumb"><img src="payment-parser-demo.gif" alt="" loading="lazy"></span><span class="proj-body"><span class="case-status"><span class="status-dot"></span>Self-built</span><strong>Payment Parser</strong><span>Turns messy emails into payment records a person can check</span><em>View case study →</em></span></a>
+  <a class="proj-card" href="#project-prd-reviewer"><span class="proj-thumb"><img src="prd-reviewer-demo.gif" alt="" loading="lazy"></span><span class="proj-body"><span class="case-status"><span class="status-dot"></span>Self-built</span><strong>PRD Reviewer</strong><span>Scores a PRD on SMART criteria and suggests fixes</span><em>View case study →</em></span></a>
+  <a class="proj-card" href="#project-intelligence-hub"><span class="proj-thumb"><img src="intelligence-hub-demo.gif" alt="" loading="lazy"></span><span class="proj-body"><span class="case-status"><span class="status-dot"></span>Team build</span><strong>Product Intelligence Hub</strong><span>Team case-competition dashboard where the Product Owner makes the call</span><em>View case study →</em></span></a>
+</div>
 </section>
 
 <!-- EXPERIENCE -->
 <section id="experience">
-  <div class="section-head"><p class="eyebrow">Experience</p></div>
+  <h2 class="section-title">Experience</h2>
   <div class="exp-list">
 
     <div class="exp-item">
@@ -902,10 +776,10 @@
 
 <!-- EDUCATION -->
 <section id="education">
-  <div class="section-head"><p class="eyebrow">Education</p></div>
-  <div class="exp-list">
+  <h2 class="section-title">Education</h2>
+  <div class="edu-grid">
 
-    <div class="exp-item">
+    <div class="edu-card">
       <div>
         <div class="org-logo"><img src="logos/ucla-anderson.svg" alt="UCLA Anderson School of Management logo" loading="lazy"></div>
         <p class="exp-period">2026 → Jun 2028</p>
@@ -916,11 +790,10 @@
       <ul class="exp-bullets">
         <li><strong>Honors:</strong> Merit Fellowship; Selected Mentee, Center for Global Management Mentor Program.</li>
         <li><strong>Leadership:</strong> Director of Program Relations, Japan America Business Association.</li>
-        <li><strong>Projects:</strong> B2B Payments Dispute Classifier, an AI triage assistant for bank dispute analysts that classifies disputes into 5 categories with confidence tiers set in code, returning results in ≤15 seconds across 30 timed test disputes; the analyst makes every call.</li>
       </ul>
     </div>
 
-    <div class="exp-item">
+    <div class="edu-card">
       <div>
         <div class="org-logo"><img src="logos/columbia.svg" alt="Columbia University logo" loading="lazy"></div>
         <p class="exp-period">2021 → Jun 2022</p>
@@ -928,9 +801,12 @@
         <p class="exp-role">M.S. Computer Science, Machine Learning Specialization</p>
         <p class="exp-role">New York, NY</p>
       </div>
+      <ul class="exp-bullets">
+        <li><strong>Course Assistant:</strong> COMS 4995, Causal Inference for Data Science (Spring 2021), under Adam Kelleher (previously Chief Data Scientist for Research at Barclays IB).</li>
+      </ul>
     </div>
 
-    <div class="exp-item">
+    <div class="edu-card">
       <div>
         <div class="org-logo is-seal"><img src="logos/nit-trichy.png" alt="NIT Trichy seal" loading="lazy"></div>
         <p class="exp-period">2016 → Jun 2020</p>
@@ -939,7 +815,7 @@
         <p class="exp-role">Trichy, India</p>
       </div>
       <ul class="exp-bullets">
-        <li><strong>Research:</strong> 4 peer-reviewed ML papers (2018–2020), 3 as first author, including an <a href="https://ieeexplore.ieee.org/abstract/document/9277360/" target="_blank" rel="noopener">attention-based conversational agent</a> (IEEE ICCCS 2020) and a <a href="https://academic.oup.com/mnras/article-abstract/498/3/3817/5897369" target="_blank" rel="noopener">neural network with ensemble-based uncertainty estimates</a> for stellar spectra (MNRAS 2020). Also: <a href="https://ieeexplore.ieee.org/abstract/document/8704056/" target="_blank" rel="noopener">intrusion detection</a> (IEEE ISED 2018) and <a href="https://link.springer.com/chapter/10.1007/978-3-030-30577-2_71" target="_blank" rel="noopener">movie genre classification</a> (Springer LNEE 2019).</li>
+        <li><strong>Research:</strong> 4 peer-reviewed ML papers (2018–2020), 3 as first author. <a href="#publications">See publications</a></li>
       </ul>
     </div>
 
@@ -947,41 +823,91 @@
 </section>
 
 <!-- STACK -->
+<!-- PUBLICATIONS -->
+<section id="publications">
+  <h2 class="section-title">Publications</h2>
+  <div class="pub-grid">
+    <a class="pub-card" href="https://academic.oup.com/mnras/article/498/3/3817/5897369" target="_blank" rel="noopener"><span class="eyebrow">MNRAS · Journal · 2020</span><strong>Assessing the performance of LTE and NLTE synthetic stellar spectra in a machine learning framework</strong><span>Monthly Notices of the Royal Astronomical Society</span><span class="pub-foot"><b>4th of 6 authors</b><em>Read paper ↗</em></span></a>
+    <a class="pub-card" href="https://ieeexplore.ieee.org/document/9277360/" target="_blank" rel="noopener"><span class="eyebrow">IEEE ICCCS · Conference · 2020</span><strong>Attention-based Sequential Generative Conversational Agent</strong><span>5th International Conference on Computing, Communication and Security</span><span class="pub-foot"><b>First author</b><em>Read paper ↗</em></span></a>
+    <a class="pub-card" href="https://link.springer.com/chapter/10.1007/978-3-030-30577-2_71" target="_blank" rel="noopener"><span class="eyebrow">Springer LNEE · Conference · 2019</span><strong>Hash Vectorizer Based Movie Genre Identification</strong><span>Proceedings of ICETIT 2019, Lecture Notes in Electrical Engineering</span><span class="pub-foot"><b>First author</b><em>Read paper ↗</em></span></a>
+    <a class="pub-card" href="https://ieeexplore.ieee.org/document/8704056/" target="_blank" rel="noopener"><span class="eyebrow">IEEE ISED · Conference · 2018</span><strong>Intelligent Intrusion Detection System using Decision Tree Classifier and Bootstrap Aggregation</strong><span>8th International Symposium on Embedded Computing and System Design</span><span class="pub-foot"><b>First author</b><em>Read paper ↗</em></span></a>
+  </div>
+</section>
+
+<section id="skills">
+  <h2 class="section-title">Skills</h2>
+  <div class="skill-box box-skills">
+      <ul>
+        <li><span class="skill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#2f6fdb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l-6 3V6l6-3 6 3 6-3v15l-6 3-6-3zM9 3v15M15 6v15"/></svg></span><span>Product Roadmapping</span></li>
+        <li><span class="skill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#2f6fdb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h5"/></svg></span><span>PRD Writing</span></li>
+        <li><span class="skill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#2f6fdb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-4-6.3"/></svg></span><span>User Research</span></li>
+        <li><span class="skill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#2f6fdb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v6a6 6 0 0 0 6 6 6 6 0 0 0 6-6V3M12 15v6M3 6l3-3 3 3M15 6l3-3 3 3"/></svg></span><span>A/B Testing</span></li>
+        <li><span class="skill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#2f6fdb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16M3 12A9 9 0 0 1 18.5 5.8L21 8M21 3v5h-5M3 21v-5h5"/></svg></span><span>Agile / Scrum</span></li>
+        <li><span class="skill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#2f6fdb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="18" r="3"/><circle cx="19" cy="18" r="3"/><path d="M10.5 7.6 6.5 15.4M13.5 7.6l4 7.8M8 18h8"/></svg></span><span>Multi-agent Systems</span></li>
+      </ul>
+  </div>
+</section>
+
+<!-- TOOLS -->
 <section id="stack">
-  <div class="section-head"><p class="eyebrow">Technical fluency</p></div>
-  <div class="stack-grid">
-    <span class="stack-chip">LLM / GenAI</span>
-    <span class="stack-chip">Claude API · Claude Agent SDK</span>
-    <span class="stack-chip">Gemini API · Google AI Studio</span>
-    <span class="stack-chip">MCP</span>
-    <span class="stack-chip">LangChain / LangGraph</span>
-    <span class="stack-chip">Multi-agent Systems</span>
-    <span class="stack-chip">Python</span>
-    <span class="stack-chip">Java · Spring Boot</span>
-    <span class="stack-chip">Node.js · Next.js</span>
-    <span class="stack-chip">React · TypeScript</span>
-    <span class="stack-chip">SQL · PostgreSQL</span>
-    <span class="stack-chip">Docker · Kubernetes</span>
-    <span class="stack-chip">Kafka</span>
-    <span class="stack-chip">CI/CD · Jenkins</span>
-    <span class="stack-chip">GitHub</span>
-    <span class="stack-chip">Swagger / OpenAPI · Postman</span>
-    <span class="stack-chip">Claude Code · Cline</span>
-    <span class="stack-chip">Streamlit</span>
-    <span class="stack-chip">Figma · Jira</span>
-    <span class="stack-chip">Agile / Scrum</span>
-    <span class="stack-chip">Product Roadmapping</span>
-    <span class="stack-chip">PRD Writing</span>
-    <span class="stack-chip">User Research</span>
-    <span class="stack-chip">A/B Testing</span>
+  <h2 class="section-title">Tools</h2>
+  <div class="skills-grid">
+    <div class="skill-box box-ai">
+      <h3>AI / GenAI</h3>
+      <ul>
+        <li><span class="skill-icon"><svg viewBox="0 0 24 24" fill="#d97757" aria-hidden="true"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg></span><span>Claude</span></li>
+        <li><span class="skill-icon"><svg viewBox="0 0 24 24" fill="#d97757" aria-hidden="true"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg></span><span>Claude Code</span></li>
+        <li><span class="skill-icon"><svg viewBox="0 0 24 24" fill="#111111" aria-hidden="true"><path d="M17.3041 3.541h-3.6718l6.696 16.918H24Zm-10.6082 0L0 20.459h3.7442l1.3693-3.5527h7.0052l1.3693 3.5528h3.7442L10.5363 3.5409Zm-.3712 10.2232 2.2914-5.9456 2.2914 5.9456Z"/></svg></span><span>Claude API</span></li>
+        <li><span class="skill-icon"><svg viewBox="0 0 24 24" fill="#111111" aria-hidden="true"><path d="M17.3041 3.541h-3.6718l6.696 16.918H24Zm-10.6082 0L0 20.459h3.7442l1.3693-3.5527h7.0052l1.3693 3.5528h3.7442L10.5363 3.5409Zm-.3712 10.2232 2.2914-5.9456 2.2914 5.9456Z"/></svg></span><span>Claude Agent SDK</span></li>
+        <li><span class="skill-icon"><svg viewBox="0 0 24 24" fill="#6b5ce7" aria-hidden="true"><path d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81"/></svg></span><span>Gemini API · AI Studio</span></li>
+        <li><span class="skill-icon"><svg viewBox="0 0 24 24" fill="#1c7c6d" aria-hidden="true"><path d="M13.796 0a6.93 6.93 0 0 0-4.91 2.019L5.451 5.455l3.273 3.27 3.432-3.432a2.284 2.284 0 0 1 3.277 0 2.28 2.28 0 0 1 0 3.275L12 12.001l3.273 3.273 3.433-3.435c2.692-2.692 2.692-7.127 0-9.82A6.92 6.92 0 0 0 13.796 0m-5.07 8.728-3.433 3.434c-2.692 2.693-2.692 7.126 0 9.819A6.92 6.92 0 0 0 10.203 24a6.93 6.93 0 0 0 4.911-2.02l3.432-3.432-3.271-3.272-3.433 3.433a2.284 2.284 0 0 1-3.277 0 2.28 2.28 0 0 1 0-3.276L12 12z"/></svg></span><span>LangChain / LangGraph</span></li>
+        <li><span class="skill-icon"><svg viewBox="0 0 24 24" fill="#111111" aria-hidden="true"><path d="M13.85 0a4.16 4.16 0 0 0-2.95 1.217L1.456 10.66a.835.835 0 0 0 0 1.18.835.835 0 0 0 1.18 0l9.442-9.442a2.49 2.49 0 0 1 3.541 0 2.49 2.49 0 0 1 0 3.541L8.59 12.97l-.1.1a.835.835 0 0 0 0 1.18.835.835 0 0 0 1.18 0l.1-.098 7.03-7.034a2.49 2.49 0 0 1 3.542 0l.049.05a2.49 2.49 0 0 1 0 3.54l-8.54 8.54a1.96 1.96 0 0 0 0 2.755l1.753 1.753a.835.835 0 0 0 1.18 0 .835.835 0 0 0 0-1.18l-1.753-1.753a.266.266 0 0 1 0-.394l8.54-8.54a4.185 4.185 0 0 0 0-5.9l-.05-.05a4.16 4.16 0 0 0-2.95-1.218c-.2 0-.401.02-.6.048a4.17 4.17 0 0 0-1.17-3.552A4.16 4.16 0 0 0 13.85 0m0 3.333a.84.84 0 0 0-.59.245L6.275 10.56a4.186 4.186 0 0 0 0 5.902 4.186 4.186 0 0 0 5.902 0L19.16 9.48a.835.835 0 0 0 0-1.18.835.835 0 0 0-1.18 0l-6.985 6.984a2.49 2.49 0 0 1-3.54 0 2.49 2.49 0 0 1 0-3.54l6.983-6.985a.835.835 0 0 0 0-1.18.84.84 0 0 0-.59-.245"/></svg></span><span>MCP</span></li>
+        <li><span class="skill-icon"><svg viewBox="0 0 24 24" fill="#111111" aria-hidden="true"><path d="m23.365 13.556-1.442-2.895V8.994c0-2.764-2.218-5.002-4.954-5.002h-2.464c.178-.367.276-.779.276-1.213A2.77 2.77 0 0 0 12.018 0a2.77 2.77 0 0 0-2.763 2.779c0 .434.098.846.276 1.213H7.067c-2.736 0-4.954 2.238-4.954 5.002v1.667L.64 13.549c-.149.29-.149.636 0 .927l1.472 2.855v1.667C2.113 21.762 4.33 24 7.067 24h9.902c2.736 0 4.954-2.238 4.954-5.002V17.33l1.44-2.865c.143-.286.143-.622.002-.91m-12.854 2.36a2.27 2.27 0 0 1-2.261 2.273 2.27 2.27 0 0 1-2.261-2.273v-4.042A2.27 2.27 0 0 1 8.249 9.6a2.267 2.267 0 0 1 2.262 2.274zm7.285 0a2.27 2.27 0 0 1-2.26 2.273 2.27 2.27 0 0 1-2.262-2.273v-4.042A2.267 2.267 0 0 1 15.535 9.6a2.267 2.267 0 0 1 2.261 2.274z"/></svg></span><span>Cline</span></li>
+        <li><span class="skill-icon"><b style="color:#e6456b">L</b></span><span>Lovable</span></li>
+      </ul>
+    </div>
+    <div class="skill-box box-pm">
+      <h3>Product Management</h3>
+      <ul>
+        <li><span class="skill-icon"><svg viewBox="0 0 24 24" fill="#f24e1e" aria-hidden="true"><path d="M15.852 8.981h-4.588V0h4.588c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.491-4.49 4.491zM12.735 7.51h3.117c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-3.117V7.51zm0 1.471H8.148c-2.476 0-4.49-2.014-4.49-4.49S5.672 0 8.148 0h4.588v8.981zm-4.587-7.51c-1.665 0-3.019 1.355-3.019 3.019s1.354 3.02 3.019 3.02h3.117V1.471H8.148zm4.587 15.019H8.148c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h4.588v8.98zM8.148 8.981c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h3.117V8.981H8.148zM8.172 24c-2.489 0-4.515-2.014-4.515-4.49s2.014-4.49 4.49-4.49h4.588v4.441c0 2.503-2.047 4.539-4.563 4.539zm-.024-7.51a3.023 3.023 0 0 0-3.019 3.019c0 1.665 1.365 3.019 3.044 3.019 1.705 0 3.093-1.376 3.093-3.068v-2.97H8.148zm7.704 0h-.098c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h.098c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.49-4.49 4.49zm-.097-7.509c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h.098c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-.098z"/></svg></span><span>Figma</span></li>
+        <li><span class="skill-icon"><svg viewBox="0 0 24 24" fill="#0052cc" aria-hidden="true"><path d="M11.571 11.513H0a5.218 5.218 0 0 0 5.232 5.215h2.13v2.057A5.215 5.215 0 0 0 12.575 24V12.518a1.005 1.005 0 0 0-1.005-1.005zm5.723-5.756H5.736a5.215 5.215 0 0 0 5.215 5.214h2.129v2.058a5.218 5.218 0 0 0 5.215 5.214V6.758a1.001 1.001 0 0 0-1.001-1.001zM23.013 0H11.455a5.215 5.215 0 0 0 5.215 5.215h2.129v2.057A5.215 5.215 0 0 0 24 12.483V1.005A1.001 1.001 0 0 0 23.013 0Z"/></svg></span><span>Jira</span></li>
+      </ul>
+    </div>
+    <div class="skill-box box-eng">
+      <h3>Engineering</h3>
+      <ul>
+        <li><span class="skill-icon"><svg viewBox="0 0 24 24" fill="#c74634" aria-hidden="true"><path d="M11.915 0 11.7.215C9.515 2.4 7.47 6.39 6.046 10.483c-1.064 1.024-3.633 2.81-3.711 3.551-.093.87 1.746 2.611 1.55 3.235-.198.625-1.304 1.408-1.014 1.939.1.188.823.011 1.277-.491a13.389 13.389 0 0 0-.017 2.14c.076.906.27 1.668.643 2.232.372.563.956.911 1.667.911.397 0 .727-.114 1.024-.264.298-.149.571-.33.91-.5.68-.34 1.634-.666 3.53-.604 1.903.062 2.872.39 3.559.704.687.314 1.15.664 1.925.664.767 0 1.395-.336 1.807-.9.412-.563.631-1.33.72-2.24.06-.623.055-1.32 0-2.066.454.45 1.117.604 1.213.424.29-.53-.816-1.314-1.013-1.937-.198-.624 1.642-2.366 1.549-3.236-.08-.748-2.707-2.568-3.748-3.586C16.428 6.374 14.308 2.394 12.13.215zm.175 6.038a2.95 2.95 0 0 1 2.943 2.942 2.95 2.95 0 0 1-2.943 2.943A2.95 2.95 0 0 1 9.148 8.98a2.95 2.95 0 0 1 2.942-2.942zM8.685 7.983a3.515 3.515 0 0 0-.145.997c0 1.951 1.6 3.55 3.55 3.55 1.95 0 3.55-1.598 3.55-3.55 0-.329-.046-.648-.132-.951.334.095.64.208.915.336a42.699 42.699 0 0 1 2.042 5.829c.678 2.545 1.01 4.92.846 6.607-.082.844-.29 1.51-.606 1.94-.315.431-.713.651-1.315.651-.593 0-.932-.27-1.673-.61-.741-.338-1.825-.694-3.792-.758-1.974-.064-3.073.293-3.821.669-.375.188-.659.373-.911.5s-.466.2-.752.2c-.53 0-.876-.209-1.16-.64-.285-.43-.474-1.101-.545-1.948-.141-1.693.176-4.069.823-6.614a43.155 43.155 0 0 1 1.934-5.783c.348-.167.749-.31 1.192-.425zm-3.382 4.362a.216.216 0 0 1 .13.031c-.166.56-.323 1.116-.463 1.665a33.849 33.849 0 0 0-.547 2.555 3.9 3.9 0 0 0-.2-.39c-.58-1.012-.914-1.642-1.16-2.08.315-.24 1.679-1.755 2.24-1.781zm13.394.01c.562.027 1.926 1.543 2.24 1.783-.246.438-.58 1.068-1.16 2.08a4.428 4.428 0 0 0-.163.309 32.354 32.354 0 0 0-.562-2.49 40.579 40.579 0 0 0-.482-1.652.216.216 0 0 1 .127-.03z"/></svg></span><span>Java</span></li>
+        <li><span class="skill-icon"><svg viewBox="0 0 24 24" fill="#6db33f" aria-hidden="true"><path d="M21.8537 1.4158a10.4504 10.4504 0 0 1-1.284 2.2471A11.9666 11.9666 0 1 0 3.8518 20.7757l.4445.3951a11.9543 11.9543 0 0 0 19.6316-8.2971c.3457-3.0126-.568-6.8649-2.0743-11.458zM5.5805 20.8745a1.0174 1.0174 0 1 1-.1482-1.4323 1.0396 1.0396 0 0 1 .1482 1.4323zm16.1991-3.5806c-2.9385 3.9263-9.2601 2.5928-13.2852 2.7904 0 0-.7161.0494-1.4323.1481 0 0 .2717-.1234.6174-.2469 2.8398-.9877 4.1732-1.1853 5.9018-2.0743 3.2349-1.6545 6.4698-5.2844 7.1118-9.0379-1.2347 3.6053-4.9881 6.7167-8.3959 7.9761-2.3459.8643-6.5685 1.7039-6.5685 1.7039l-.1729-.0988c-2.8645-1.4076-2.9632-7.6304 2.2718-9.6306 2.2966-.889 4.4696-.395 6.9637-.9877 2.6422-.6174 5.7043-2.5929 6.939-5.1857 1.3828 4.1732 3.062 10.643.0493 14.6434z"/></svg></span><span>Spring Boot</span></li>
+        <li><span class="skill-icon"><svg viewBox="0 0 24 24" fill="#5fa04e" aria-hidden="true"><path d="M11.998,24c-0.321,0-0.641-0.084-0.922-0.247l-2.936-1.737c-0.438-0.245-0.224-0.332-0.08-0.383 c0.585-0.203,0.703-0.25,1.328-0.604c0.065-0.037,0.151-0.023,0.218,0.017l2.256,1.339c0.082,0.045,0.197,0.045,0.272,0l8.795-5.076 c0.082-0.047,0.134-0.141,0.134-0.238V6.921c0-0.099-0.053-0.192-0.137-0.242l-8.791-5.072c-0.081-0.047-0.189-0.047-0.271,0 L3.075,6.68C2.99,6.729,2.936,6.825,2.936,6.921v10.15c0,0.097,0.054,0.189,0.139,0.235l2.409,1.392 c1.307,0.654,2.108-0.116,2.108-0.89V7.787c0-0.142,0.114-0.253,0.256-0.253h1.115c0.139,0,0.255,0.112,0.255,0.253v10.021 c0,1.745-0.95,2.745-2.604,2.745c-0.508,0-0.909,0-2.026-0.551L2.28,18.675c-0.57-0.329-0.922-0.945-0.922-1.604V6.921 c0-0.659,0.353-1.275,0.922-1.603l8.795-5.082c0.557-0.315,1.296-0.315,1.848,0l8.794,5.082c0.57,0.329,0.924,0.944,0.924,1.603 v10.15c0,0.659-0.354,1.273-0.924,1.604l-8.794,5.078C12.643,23.916,12.324,24,11.998,24z M19.099,13.993 c0-1.9-1.284-2.406-3.987-2.763c-2.731-0.361-3.009-0.548-3.009-1.187c0-0.528,0.235-1.233,2.258-1.233 c1.807,0,2.473,0.389,2.747,1.607c0.024,0.115,0.129,0.199,0.247,0.199h1.141c0.071,0,0.138-0.031,0.186-0.081 c0.048-0.054,0.074-0.123,0.067-0.196c-0.177-2.098-1.571-3.076-4.388-3.076c-2.508,0-4.004,1.058-4.004,2.833 c0,1.925,1.488,2.457,3.895,2.695c2.88,0.282,3.103,0.703,3.103,1.269c0,0.983-0.789,1.402-2.642,1.402 c-2.327,0-2.839-0.584-3.011-1.742c-0.02-0.124-0.126-0.215-0.253-0.215h-1.137c-0.141,0-0.254,0.112-0.254,0.253 c0,1.482,0.806,3.248,4.655,3.248C17.501,17.007,19.099,15.91,19.099,13.993z"/></svg></span><span>Node.js</span></li>
+        <li><span class="skill-icon"><svg viewBox="0 0 24 24" fill="#111111" aria-hidden="true"><path d="M18.665 21.978C16.758 23.255 14.465 24 12 24 5.377 24 0 18.623 0 12S5.377 0 12 0s12 5.377 12 12c0 3.583-1.574 6.801-4.067 9.001L9.219 7.2H7.2v9.596h1.615V9.251l9.85 12.727Zm-3.332-8.533 1.6 2.061V7.2h-1.6v6.245Z"/></svg></span><span>Next.js</span></li>
+        <li><span class="skill-icon"><svg viewBox="0 0 24 24" fill="#149eca" aria-hidden="true"><path d="M14.23 12.004a2.236 2.236 0 0 1-2.235 2.236 2.236 2.236 0 0 1-2.236-2.236 2.236 2.236 0 0 1 2.235-2.236 2.236 2.236 0 0 1 2.236 2.236zm2.648-10.69c-1.346 0-3.107.96-4.888 2.622-1.78-1.653-3.542-2.602-4.887-2.602-.41 0-.783.093-1.106.278-1.375.793-1.683 3.264-.973 6.365C1.98 8.917 0 10.42 0 12.004c0 1.59 1.99 3.097 5.043 4.03-.704 3.113-.39 5.588.988 6.38.32.187.69.275 1.102.275 1.345 0 3.107-.96 4.888-2.624 1.78 1.654 3.542 2.603 4.887 2.603.41 0 .783-.09 1.106-.275 1.374-.792 1.683-3.263.973-6.365C22.02 15.096 24 13.59 24 12.004c0-1.59-1.99-3.097-5.043-4.032.704-3.11.39-5.587-.988-6.38-.318-.184-.688-.277-1.092-.278zm-.005 1.09v.006c.225 0 .406.044.558.127.666.382.955 1.835.73 3.704-.054.46-.142.945-.25 1.44-.96-.236-2.006-.417-3.107-.534-.66-.905-1.345-1.727-2.035-2.447 1.592-1.48 3.087-2.292 4.105-2.295zm-9.77.02c1.012 0 2.514.808 4.11 2.28-.686.72-1.37 1.537-2.02 2.442-1.107.117-2.154.298-3.113.538-.112-.49-.195-.964-.254-1.42-.23-1.868.054-3.32.714-3.707.19-.09.4-.127.563-.132zm4.882 3.05c.455.468.91.992 1.36 1.564-.44-.02-.89-.034-1.345-.034-.46 0-.915.01-1.36.034.44-.572.895-1.096 1.345-1.565zM12 8.1c.74 0 1.477.034 2.202.093.406.582.802 1.203 1.183 1.86.372.64.71 1.29 1.018 1.946-.308.655-.646 1.31-1.013 1.95-.38.66-.773 1.288-1.18 1.87-.728.063-1.466.098-2.21.098-.74 0-1.477-.035-2.202-.093-.406-.582-.802-1.204-1.183-1.86-.372-.64-.71-1.29-1.018-1.946.303-.657.646-1.313 1.013-1.954.38-.66.773-1.286 1.18-1.868.728-.064 1.466-.098 2.21-.098zm-3.635.254c-.24.377-.48.763-.704 1.16-.225.39-.435.782-.635 1.174-.265-.656-.49-1.31-.676-1.947.64-.15 1.315-.283 2.015-.386zm7.26 0c.695.103 1.365.23 2.006.387-.18.632-.405 1.282-.66 1.933-.2-.39-.41-.783-.64-1.174-.225-.392-.465-.774-.705-1.146zm3.063.675c.484.15.944.317 1.375.498 1.732.74 2.852 1.708 2.852 2.476-.005.768-1.125 1.74-2.857 2.475-.42.18-.88.342-1.355.493-.28-.958-.646-1.956-1.1-2.98.45-1.017.81-2.01 1.085-2.964zm-13.395.004c.278.96.645 1.957 1.1 2.98-.45 1.017-.812 2.01-1.086 2.964-.484-.15-.944-.318-1.37-.5-1.732-.737-2.852-1.706-2.852-2.474 0-.768 1.12-1.742 2.852-2.476.42-.18.88-.342 1.356-.494zm11.678 4.28c.265.657.49 1.312.676 1.948-.64.157-1.316.29-2.016.39.24-.375.48-.762.705-1.158.225-.39.435-.788.636-1.18zm-9.945.02c.2.392.41.783.64 1.175.23.39.465.772.705 1.143-.695-.102-1.365-.23-2.006-.386.18-.63.406-1.282.66-1.933zM17.92 16.32c.112.493.2.968.254 1.423.23 1.868-.054 3.32-.714 3.708-.147.09-.338.128-.563.128-1.012 0-2.514-.807-4.11-2.28.686-.72 1.37-1.536 2.02-2.44 1.107-.118 2.154-.3 3.113-.54zm-11.83.01c.96.234 2.006.415 3.107.532.66.905 1.345 1.727 2.035 2.446-1.595 1.483-3.092 2.295-4.11 2.295-.22-.005-.406-.05-.553-.132-.666-.38-.955-1.834-.73-3.703.054-.46.142-.944.25-1.438zm4.56.64c.44.02.89.034 1.345.034.46 0 .915-.01 1.36-.034-.44.572-.895 1.095-1.345 1.565-.455-.47-.91-.993-1.36-1.565z"/></svg></span><span>React</span></li>
+        <li><span class="skill-icon"><svg viewBox="0 0 24 24" fill="#3178c6" aria-hidden="true"><path d="M1.125 0C.502 0 0 .502 0 1.125v21.75C0 23.498.502 24 1.125 24h21.75c.623 0 1.125-.502 1.125-1.125V1.125C24 .502 23.498 0 22.875 0zm17.363 9.75c.612 0 1.154.037 1.627.111a6.38 6.38 0 0 1 1.306.34v2.458a3.95 3.95 0 0 0-.643-.361 5.093 5.093 0 0 0-.717-.26 5.453 5.453 0 0 0-1.426-.2c-.3 0-.573.028-.819.086a2.1 2.1 0 0 0-.623.242c-.17.104-.3.229-.393.374a.888.888 0 0 0-.14.49c0 .196.053.373.156.529.104.156.252.304.443.444s.423.276.696.41c.273.135.582.274.926.416.47.197.892.407 1.266.628.374.222.695.473.963.753.268.279.472.598.614.957.142.359.214.776.214 1.253 0 .657-.125 1.21-.373 1.656a3.033 3.033 0 0 1-1.012 1.085 4.38 4.38 0 0 1-1.487.596c-.566.12-1.163.18-1.79.18a9.916 9.916 0 0 1-1.84-.164 5.544 5.544 0 0 1-1.512-.493v-2.63a5.033 5.033 0 0 0 3.237 1.2c.333 0 .624-.03.872-.09.249-.06.456-.144.623-.25.166-.108.29-.234.373-.38a1.023 1.023 0 0 0-.074-1.089 2.12 2.12 0 0 0-.537-.5 5.597 5.597 0 0 0-.807-.444 27.72 27.72 0 0 0-1.007-.436c-.918-.383-1.602-.852-2.053-1.405-.45-.553-.676-1.222-.676-2.005 0-.614.123-1.141.369-1.582.246-.441.58-.804 1.004-1.089a4.494 4.494 0 0 1 1.47-.629 7.536 7.536 0 0 1 1.77-.201zm-15.113.188h9.563v2.166H9.506v9.646H6.789v-9.646H3.375z"/></svg></span><span>TypeScript</span></li>
+        <li><span class="skill-icon"><svg viewBox="0 0 24 24" fill="#4169e1" aria-hidden="true"><path d="M23.5594 14.7228a.5269.5269 0 0 0-.0563-.1191c-.139-.2632-.4768-.3418-1.0074-.2321-1.6533.3411-2.2935.1312-2.5256-.0191 1.342-2.0482 2.445-4.522 3.0411-6.8297.2714-1.0507.7982-3.5237.1222-4.7316a1.5641 1.5641 0 0 0-.1509-.235C21.6931.9086 19.8007.0248 17.5099.0005c-1.4947-.0158-2.7705.3461-3.1161.4794a9.449 9.449 0 0 0-.5159-.0816 8.044 8.044 0 0 0-1.3114-.1278c-1.1822-.0184-2.2038.2642-3.0498.8406-.8573-.3211-4.7888-1.645-7.2219.0788C.9359 2.1526.3086 3.8733.4302 6.3043c.0409.818.5069 3.334 1.2423 5.7436.4598 1.5065.9387 2.7019 1.4334 3.582.553.9942 1.1259 1.5933 1.7143 1.7895.4474.1491 1.1327.1441 1.8581-.7279.8012-.9635 1.5903-1.8258 1.9446-2.2069.4351.2355.9064.3625 1.39.3772a.0569.0569 0 0 0 .0004.0041 11.0312 11.0312 0 0 0-.2472.3054c-.3389.4302-.4094.5197-1.5002.7443-.3102.064-1.1344.2339-1.1464.8115-.0025.1224.0329.2309.0919.3268.2269.4231.9216.6097 1.015.6331 1.3345.3335 2.5044.092 3.3714-.6787-.017 2.231.0775 4.4174.3454 5.0874.2212.5529.7618 1.9045 2.4692 1.9043.2505 0 .5263-.0291.8296-.0941 1.7819-.3821 2.5557-1.1696 2.855-2.9059.1503-.8707.4016-2.8753.5388-4.1012.0169-.0703.0357-.1207.057-.1362.0007-.0005.0697-.0471.4272.0307a.3673.3673 0 0 0 .0443.0068l.2539.0223.0149.001c.8468.0384 1.9114-.1426 2.5312-.4308.6438-.2988 1.8057-1.0323 1.5951-1.6698zM2.371 11.8765c-.7435-2.4358-1.1779-4.8851-1.2123-5.5719-.1086-2.1714.4171-3.6829 1.5623-4.4927 1.8367-1.2986 4.8398-.5408 6.108-.13-.0032.0032-.0066.0061-.0098.0094-2.0238 2.044-1.9758 5.536-1.9708 5.7495-.0002.0823.0066.1989.0162.3593.0348.5873.0996 1.6804-.0735 2.9184-.1609 1.1504.1937 2.2764.9728 3.0892.0806.0841.1648.1631.2518.2374-.3468.3714-1.1004 1.1926-1.9025 2.1576-.5677.6825-.9597.5517-1.0886.5087-.3919-.1307-.813-.5871-1.2381-1.3223-.4796-.839-.9635-2.0317-1.4155-3.5126zm6.0072 5.0871c-.1711-.0428-.3271-.1132-.4322-.1772.0889-.0394.2374-.0902.4833-.1409 1.2833-.2641 1.4815-.4506 1.9143-1.0002.0992-.126.2116-.2687.3673-.4426a.3549.3549 0 0 0 .0737-.1298c.1708-.1513.2724-.1099.4369-.0417.156.0646.3078.26.3695.4752.0291.1016.0619.2945-.0452.4444-.9043 1.2658-2.2216 1.2494-3.1676 1.0128zm2.094-3.988-.0525.141c-.133.3566-.2567.6881-.3334 1.003-.6674-.0021-1.3168-.2872-1.8105-.8024-.6279-.6551-.9131-1.5664-.7825-2.5004.1828-1.3079.1153-2.4468.079-3.0586-.005-.0857-.0095-.1607-.0122-.2199.2957-.2621 1.6659-.9962 2.6429-.7724.4459.1022.7176.4057.8305.928.5846 2.7038.0774 3.8307-.3302 4.7363-.084.1866-.1633.3629-.2311.5454zm7.3637 4.5725c-.0169.1768-.0358.376-.0618.5959l-.146.4383a.3547.3547 0 0 0-.0182.1077c-.0059.4747-.054.6489-.115.8693-.0634.2292-.1353.4891-.1794 1.0575-.11 1.4143-.8782 2.2267-2.4172 2.5565-1.5155.3251-1.7843-.4968-2.0212-1.2217a6.5824 6.5824 0 0 0-.0769-.2266c-.2154-.5858-.1911-1.4119-.1574-2.5551.0165-.5612-.0249-1.9013-.3302-2.6462.0044-.2932.0106-.5909.019-.8918a.3529.3529 0 0 0-.0153-.1126 1.4927 1.4927 0 0 0-.0439-.208c-.1226-.4283-.4213-.7866-.7797-.9351-.1424-.059-.4038-.1672-.7178-.0869.067-.276.1831-.5875.309-.9249l.0529-.142c.0595-.16.134-.3257.213-.5012.4265-.9476 1.0106-2.2453.3766-5.1772-.2374-1.0981-1.0304-1.6343-2.2324-1.5098-.7207.0746-1.3799.3654-1.7088.5321a5.6716 5.6716 0 0 0-.1958.1041c.0918-1.1064.4386-3.1741 1.7357-4.4823a4.0306 4.0306 0 0 1 .3033-.276.3532.3532 0 0 0 .1447-.0644c.7524-.5706 1.6945-.8506 2.802-.8325.4091.0067.8017.0339 1.1742.081 1.939.3544 3.2439 1.4468 4.0359 2.3827.8143.9623 1.2552 1.9315 1.4312 2.4543-1.3232-.1346-2.2234.1268-2.6797.779-.9926 1.4189.543 4.1729 1.2811 5.4964.1353.2426.2522.4522.2889.5413.2403.5825.5515.9713.7787 1.2552.0696.087.1372.1714.1885.245-.4008.1155-1.1208.3825-1.0552 1.717-.0123.1563-.0423.4469-.0834.8148-.0461.2077-.0702.4603-.0994.7662zm.8905-1.6211c-.0405-.8316.2691-.9185.5967-1.0105a2.8566 2.8566 0 0 0 .135-.0406 1.202 1.202 0 0 0 .1342.103c.5703.3765 1.5823.4213 3.0068.1344-.2016.1769-.5189.3994-.9533.6011-.4098.1903-1.0957.333-1.7473.3636-.7197.0336-1.0859-.0807-1.1721-.151zm.5695-9.2712c-.0059.3508-.0542.6692-.1054 1.0017-.055.3576-.112.7274-.1264 1.1762-.0142.4368.0404.8909.0932 1.3301.1066.887.216 1.8003-.2075 2.7014a3.5272 3.5272 0 0 1-.1876-.3856c-.0527-.1276-.1669-.3326-.3251-.6162-.6156-1.1041-2.0574-3.6896-1.3193-4.7446.3795-.5427 1.3408-.5661 2.1781-.463zm.2284 7.0137a12.3762 12.3762 0 0 0-.0853-.1074l-.0355-.0444c.7262-1.1995.5842-2.3862.4578-3.4385-.0519-.4318-.1009-.8396-.0885-1.2226.0129-.4061.0666-.7543.1185-1.0911.0639-.415.1288-.8443.1109-1.3505.0134-.0531.0188-.1158.0118-.1902-.0457-.4855-.5999-1.938-1.7294-3.253-.6076-.7073-1.4896-1.4972-2.6889-2.0395.5251-.1066 1.2328-.2035 2.0244-.1859 2.0515.0456 3.6746.8135 4.8242 2.2824a.908.908 0 0 1 .0667.1002c.7231 1.3556-.2762 6.2751-2.9867 10.5405zm-8.8166-6.1162c-.025.1794-.3089.4225-.6211.4225a.5821.5821 0 0 1-.0809-.0056c-.1873-.026-.3765-.144-.5059-.3156-.0458-.0605-.1203-.178-.1055-.2844.0055-.0401.0261-.0985.0925-.1488.1182-.0894.3518-.1226.6096-.0867.3163.0441.6426.1938.6113.4186zm7.9305-.4114c.0111.0792-.049.201-.1531.3102-.0683.0717-.212.1961-.4079.2232a.5456.5456 0 0 1-.075.0052c-.2935 0-.5414-.2344-.5607-.3717-.024-.1765.2641-.3106.5611-.352.297-.0414.6111.0088.6356.1851z"/></svg></span><span>PostgreSQL</span></li>
+        <li><span class="skill-icon"><svg viewBox="0 0 24 24" fill="#111111" aria-hidden="true"><path d="M9.71 2.136a1.43 1.43 0 0 0-2.047 0h-.007a1.48 1.48 0 0 0-.421 1.042c0 .41.161.777.422 1.039l.007.007c.257.264.616.426 1.019.426.404 0 .766-.162 1.027-.426l.003-.007c.261-.262.421-.629.421-1.039 0-.408-.159-.777-.421-1.042H9.71zM8.683 22.295c.404 0 .766-.167 1.027-.429l.003-.008c.261-.261.421-.631.421-1.036 0-.41-.159-.778-.421-1.044H9.71a1.42 1.42 0 0 0-1.027-.432 1.4 1.4 0 0 0-1.02.432h-.007c-.26.266-.422.634-.422 1.044 0 .406.161.775.422 1.036l.007.008c.258.262.617.429 1.02.429zm7.89-4.462c.359-.096.683-.33.882-.684l.027-.052a1.47 1.47 0 0 0 .114-1.067 1.454 1.454 0 0 0-.675-.896l-.021-.014a1.425 1.425 0 0 0-1.078-.132c-.36.091-.684.335-.881.686-.2.349-.241.75-.146 1.119.099.363.33.691.675.896h.002c.346.203.737.239 1.101.144zm-6.405-7.342a2.083 2.083 0 0 0-1.485-.627c-.58 0-1.103.242-1.482.627-.378.385-.612.916-.612 1.507s.233 1.124.612 1.514a2.08 2.08 0 0 0 2.967 0c.379-.39.612-.923.612-1.514s-.233-1.122-.612-1.507zm-.835-2.51c.843.141 1.6.552 2.178 1.144h.004c.092.093.182.196.265.299l1.446-.851a3.176 3.176 0 0 1-.047-1.808 3.149 3.149 0 0 1 1.456-1.926l.025-.016a3.062 3.062 0 0 1 2.345-.306c.77.21 1.465.721 1.898 1.482v.002c.431.757.518 1.626.313 2.408a3.145 3.145 0 0 1-1.456 1.928l-.198.118h-.02a3.095 3.095 0 0 1-2.154.201 3.127 3.127 0 0 1-1.514-.944l-1.444.848a4.162 4.162 0 0 1 0 2.879l1.444.846c.413-.47.939-.789 1.514-.944a3.041 3.041 0 0 1 2.371.319l.048.023v.002a3.17 3.17 0 0 1 1.408 1.906 3.215 3.215 0 0 1-.313 2.405l-.026.053-.003-.005a3.147 3.147 0 0 1-1.867 1.436 3.096 3.096 0 0 1-2.371-.318v-.006a3.156 3.156 0 0 1-1.456-1.927 3.175 3.175 0 0 1 .047-1.805l-1.446-.848a3.905 3.905 0 0 1-.265.294l-.004.005a3.938 3.938 0 0 1-2.178 1.138v1.699a3.09 3.09 0 0 1 1.56.862l.002.004c.565.572.914 1.368.914 2.243 0 .873-.35 1.664-.914 2.239l-.002.009a3.1 3.1 0 0 1-2.21.931 3.1 3.1 0 0 1-2.206-.93h-.002v-.009a3.186 3.186 0 0 1-.916-2.239c0-.875.35-1.672.916-2.243v-.004h.002a3.1 3.1 0 0 1 1.558-.862v-1.699a3.926 3.926 0 0 1-2.176-1.138l-.006-.005a4.098 4.098 0 0 1-1.173-2.874c0-1.122.452-2.136 1.173-2.872h.006a3.947 3.947 0 0 1 2.176-1.144V6.289a3.137 3.137 0 0 1-1.558-.864h-.002v-.004a3.192 3.192 0 0 1-.916-2.243c0-.871.35-1.669.916-2.243l.002-.002A3.084 3.084 0 0 1 8.683 0c.861 0 1.641.355 2.21.932v.002h.002c.565.574.914 1.372.914 2.243 0 .876-.35 1.667-.914 2.243l-.002.005a3.142 3.142 0 0 1-1.56.864v1.692zm8.121-1.129l-.012-.019a1.452 1.452 0 0 0-.87-.668 1.43 1.43 0 0 0-1.103.146h.002c-.347.2-.58.529-.677.896-.095.365-.054.768.146 1.119l.007.009c.2.347.519.579.874.673.357.103.755.059 1.098-.144l.019-.009a1.47 1.47 0 0 0 .657-.885 1.493 1.493 0 0 0-.141-1.118"/></svg></span><span>Kafka</span></li>
+        <li><span class="skill-icon"><svg viewBox="0 0 24 24" fill="#2496ed" aria-hidden="true"><path d="M20.5 5A2.5 2.5 0 0 0 18 7.5 2.5 2.5 0 0 0 15.5 5H12v2a3 3 0 0 0 3 3h1.5v1.5H15A4.5 4.5 0 0 1 10.5 7V5H4a4 4 0 0 0-4 4v6a4 4 0 0 0 4 4h11a4 4 0 0 0 4-4v-5h2a3 3 0 0 0 3-3V5Z"/></svg></span><span>Docker</span></li>
+        <li><span class="skill-icon"><svg viewBox="0 0 24 24" fill="#326ce5" aria-hidden="true"><path d="M10.204 14.35l.007.01-.999 2.413a5.171 5.171 0 0 1-2.075-2.597l2.578-.437.004.005a.44.44 0 0 1 .484.606zm-.833-2.129a.44.44 0 0 0 .173-.756l.002-.011L7.585 9.7a5.143 5.143 0 0 0-.73 3.255l2.514-.725.002-.009zm1.145-1.98a.44.44 0 0 0 .699-.337l.01-.005.15-2.62a5.144 5.144 0 0 0-3.01 1.442l2.147 1.523.004-.002zm.76 2.75l.723.349.722-.347.18-.78-.5-.623h-.804l-.5.623.179.779zm1.5-3.095a.44.44 0 0 0 .7.336l.008.003 2.134-1.513a5.188 5.188 0 0 0-2.992-1.442l.148 2.615.002.001zm10.876 5.97l-5.773 7.181a1.6 1.6 0 0 1-1.248.594l-9.261.003a1.6 1.6 0 0 1-1.247-.596l-5.776-7.18a1.583 1.583 0 0 1-.307-1.34L2.1 5.573c.108-.47.425-.864.863-1.073L11.305.513a1.606 1.606 0 0 1 1.385 0l8.345 3.985c.438.209.755.604.863 1.073l2.062 8.955c.108.47-.005.963-.308 1.34zm-3.289-2.057c-.042-.01-.103-.026-.145-.034-.174-.033-.315-.025-.479-.038-.35-.037-.638-.067-.895-.148-.105-.04-.18-.165-.216-.216l-.201-.059a6.45 6.45 0 0 0-.105-2.332 6.465 6.465 0 0 0-.936-2.163c.052-.047.15-.133.177-.159.008-.09.001-.183.094-.282.197-.185.444-.338.743-.522.142-.084.273-.137.415-.242.032-.024.076-.062.11-.089.24-.191.295-.52.123-.736-.172-.216-.506-.236-.745-.045-.034.027-.08.062-.111.088-.134.116-.217.23-.33.35-.246.25-.45.458-.673.609-.097.056-.239.037-.303.033l-.19.135a6.545 6.545 0 0 0-4.146-2.003l-.012-.223c-.065-.062-.143-.115-.163-.25-.022-.268.015-.557.057-.905.023-.163.061-.298.068-.475.001-.04-.001-.099-.001-.142 0-.306-.224-.555-.5-.555-.275 0-.499.249-.499.555l.001.014c0 .041-.002.092 0 .128.006.177.044.312.067.475.042.348.078.637.056.906a.545.545 0 0 1-.162.258l-.012.211a6.424 6.424 0 0 0-4.166 2.003 8.373 8.373 0 0 1-.18-.128c-.09.012-.18.04-.297-.029-.223-.15-.427-.358-.673-.608-.113-.12-.195-.234-.329-.349-.03-.026-.077-.062-.111-.088a.594.594 0 0 0-.348-.132.481.481 0 0 0-.398.176c-.172.216-.117.546.123.737l.007.005.104.083c.142.105.272.159.414.242.299.185.546.338.743.522.076.082.09.226.1.288l.16.143a6.462 6.462 0 0 0-1.02 4.506l-.208.06c-.055.072-.133.184-.215.217-.257.081-.546.11-.895.147-.164.014-.305.006-.48.039-.037.007-.09.02-.133.03l-.004.002-.007.002c-.295.071-.484.342-.423.608.061.267.349.429.645.365l.007-.001.01-.003.129-.029c.17-.046.294-.113.448-.172.33-.118.604-.217.87-.256.112-.009.23.069.288.101l.217-.037a6.5 6.5 0 0 0 2.88 3.596l-.09.218c.033.084.069.199.044.282-.097.252-.263.517-.452.813-.091.136-.185.242-.268.399-.02.037-.045.095-.064.134-.128.275-.034.591.213.71.248.12.556-.007.69-.282v-.002c.02-.039.046-.09.062-.127.07-.162.094-.301.144-.458.132-.332.205-.68.387-.897.05-.06.13-.082.215-.105l.113-.205a6.453 6.453 0 0 0 4.609.012l.106.192c.086.028.18.042.256.155.136.232.229.507.342.84.05.156.074.295.145.457.016.037.043.09.062.129.133.276.442.402.69.282.247-.118.341-.435.213-.71-.02-.039-.045-.096-.065-.134-.083-.156-.177-.261-.268-.398-.19-.296-.346-.541-.443-.793-.04-.13.007-.21.038-.294-.018-.022-.059-.144-.083-.202a6.499 6.499 0 0 0 2.88-3.622c.064.01.176.03.213.038.075-.05.144-.114.28-.104.266.039.54.138.87.256.154.06.277.128.448.173.036.01.088.019.13.028l.009.003.007.001c.297.064.584-.098.645-.365.06-.266-.128-.537-.423-.608zM16.4 9.701l-1.95 1.746v.005a.44.44 0 0 0 .173.757l.003.01 2.526.728a5.199 5.199 0 0 0-.108-1.674A5.208 5.208 0 0 0 16.4 9.7zm-4.013 5.325a.437.437 0 0 0-.404-.232.44.44 0 0 0-.372.233h-.002l-1.268 2.292a5.164 5.164 0 0 0 3.326.003l-1.27-2.296h-.01zm1.888-1.293a.44.44 0 0 0-.27.036.44.44 0 0 0-.214.572l-.003.004 1.01 2.438a5.15 5.15 0 0 0 2.081-2.615l-2.6-.44-.004.005z"/></svg></span><span>Kubernetes</span></li>
+        <li><span class="skill-icon"><svg viewBox="0 0 24 24" fill="#d24939" aria-hidden="true"><path d="M2.872 24h-.975a3.866 3.866 0 01-.07-.197c-.215-.666-.594-1.49-.692-2.154-.146-.984.78-1.039 1.374-1.465.915-.66 1.635-1.025 2.627-1.62.295-.179 1.182-.624 1.281-.829.201-.408-.345-.982-.49-1.3-.225-.507-.345-.937-.376-1.435-.824-.13-1.455-.627-1.844-1.185-.63-.925-1.066-2.635-.525-3.936.045-.103.254-.305.285-.463.06-.308-.105-.72-.12-1.048-.06-1.692.284-3.15 1.425-3.66.463-1.84 2.113-2.453 3.673-3.367.58-.342 1.224-.562 1.89-.807 2.372-.877 6.027-.712 7.994.783.836.633 2.176 1.97 2.656 2.939 1.262 2.555 1.17 6.825.287 9.934-.12.421-.29 1.032-.533 1.533-.168.35-.689 1.05-.625 1.36.064.314 1.19 1.17 1.432 1.395.434.422 1.26.975 1.324 1.5.07.557-.248 1.336-.41 1.875-.217.721-.436 1.441-.654 2.131H2.87zm11.104-3.54c-.545-.3-1.361-.622-2.065-.757-.87-.164-.78 1.188-.75 1.994.03.643.36 1.316.51 1.744.076.197.09.41.256.449.3.068 1.29-.326 1.575-.479.6-.328 1.064-.844 1.574-1.189.016-.17.016-.34.03-.508a2.648 2.648 0 00-1.095-.277c.314-.15.75-.15 1.035-.332l.016-.193c-.496-.03-.69-.254-1.021-.436zm7.454 2.935a17.78 17.78 0 00.465-1.752c.06-.287.215-.918.178-1.176-.059-.459-.684-.799-1.004-1.086-.584-.525-.95-.975-1.56-1.469-.249.375-.78.615-.983.914 1.447-.689 1.71 2.625 1.141 3.69.09.329.391.45.514.735l-.086.166h1.29c.013 0 .03 0 .044.014zm-6.634-.012c-.05-.074-.1-.135-.15-.209l-.301.195h.45zm2.77 0c.008-.209.018-.404.03-.598-.53.029-.825-.48-1.196-.527-.324-.045-.6.361-1.02.195-.095.105-.183.227-.284.316.154.18.295.375.424.584h.815c.014-.164.135-.285.3-.285.165 0 .284.121.284.27h.66zm2.116 0c-.314-.479-.947-.898-1.68-.555l-.03.541h1.71zm-8.51 0l-.104-.344c-.225-.72-.36-1.26-.405-1.68-.914-.436-1.875-.87-2.654-1.426-.15-.105-1.109-1.35-1.23-1.305-1.739.676-3.359 1.86-4.814 2.984.256.557.48 1.141.69 1.74h8.505zm8.265-2.113c-.029-.512-.164-1.56-.48-1.74-.66-.39-1.846.78-2.34.943.045.15.135.271.15.48.285-.074.645-.029.898.092-.299.03-.629.03-.824.164-.074.195.016.48-.029.764.69.197 1.5.303 2.385.332.164-.227.225-.645.211-1.082zm-4.08-.36c-.044.375.046.51.12.943 1.26.391 1.034-1.74-.135-.959zM8.76 19.5c-.45.457 1.27 1.082 1.814 1.115 0-.29.165-.564.135-.77-.65-.118-1.502-.042-1.945-.347zm5.565.215c0 .043-.061.03-.068.064.58.451 1.014.545 1.802.51.354-.262.67-.563 1.043-.807-.855.074-1.931.607-2.774.23zm3.42-17.726c-1.606-.906-4.35-1.591-6.076-.731-1.38.692-3.27 1.84-3.899 3.292.6 1.402-.166 2.686-.226 4.109-.018.757.36 1.42.391 2.242-.2.338-.825.38-1.26.356-.146-.729-.4-1.549-1.155-1.63-1.064-.116-1.845.764-1.89 1.683-.06 1.08.833 2.864 2.085 2.745.488-.046.608-.54 1.139-.54.285.57-.445.75-.523 1.154-.016.105.06.511.104.705.233.944.744 2.16 1.245 2.88.635.9 1.884 1.051 3.229 1.141.24-.525 1.125-.48 1.706-.346-.691-.27-1.336-.945-1.875-1.529-.615-.676-1.23-1.41-1.261-2.28 1.155 1.604 2.1 3 4.2 3.704 1.59.525 3.45-.254 4.664-1.109.51-.359.811-.93 1.17-1.439 1.35-1.936 1.98-4.71 1.846-7.394-.06-1.111-.06-2.221-.436-2.955-.389-.781-1.695-1.471-2.475-.781-.15-.764.63-1.23 1.545-.96-.66-.854-1.336-1.858-2.266-2.384zM13.58 14.896c.615 1.544 2.724 1.363 4.505 1.323-.084.194-.256.435-.465.515-.57.232-2.145.408-2.937-.012-.506-.27-.824-.873-1.102-1.227-.137-.172-.795-.608-.012-.609zm.164-.87c.893.464 2.52.517 3.731.48.066.267.066.593.068.913-1.55.08-3.386-.304-3.794-1.395h-.005zm6.675-.586c-.473.9-1.145 1.897-2.539 1.928-.023-.284-.045-.735 0-.904 1.064-.103 1.727-.646 2.543-1.017zm-.649-.667c-1.02.66-2.154 1.375-3.824 1.21-.351-.31-.485-1-.14-1.458.181.313.06.885.57.97.944.165 2.038-.579 2.73-.84.42-.713-.046-.976-.42-1.433-.782-.93-1.83-2.1-1.802-3.51.314-.224.346.346.391.45.404.96 1.424 2.175 2.174 3 .18.21.48.39.51.524.092.39-.254.854-.209 1.11zm-13.439-.675c-.314-.184-.393-.99-.768-1.01-.535-.03-.438 1.05-.436 1.68-.37-.33-.435-1.365-.164-1.89-.308-.15-.445.164-.618.284.22-1.59 2.34-.734 1.99.96zM4.713 5.995c-.685.756-.54 2.174-.459 3.188 1.244-.785 2.898.06 2.883 1.394.595-.016.223-.744.115-1.215-.353-1.528.592-3.187.041-4.59-1.064.084-1.939.52-2.578 1.215zm9.12 1.113c.307.562.404 1.148.84 1.57.195.19.574.424.387.95-.045.121-.365.391-.551.45-.674.195-2.254.03-1.721-.81.563.015 1.314.36 1.732-.045-.314-.524-.885-1.53-.674-2.13zm6.198-.013h.068c.33.668.6 1.375 1.004 1.965-.27.628-2.053 1.19-2.023.057.39-.17 1.05-.035 1.395-.25-.193-.556-.48-1.006-.434-1.771zm-6.927-1.617c-1.422-.33-2.131.592-2.56 1.553-.384-.094-.231-.615-.135-.883.255-.701 1.28-1.633 2.119-1.506.359.057.848.386.576.834zM9.642 1.593c-1.56.44-3.56 1.574-4.2 2.974.495-.07.84-.321 1.33-.351.186-.016.428.074.641.015.424-.104.78-1.065 1.102-1.41.31-.345.685-.496.94-.81.167-.09.409-.074.42-.33-.073-.075-.15-.135-.232-.105v.017z"/></svg></span><span>Jenkins · CI/CD</span></li>
+        <li><span class="skill-icon"><svg viewBox="0 0 24 24" fill="#111111" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></span><span>GitHub</span></li>
+        <li><span class="skill-icon"><svg viewBox="0 0 24 24" fill="#5a9e1f" aria-hidden="true"><path d="M12 0C5.383 0 0 5.383 0 12s5.383 12 12 12c6.616 0 12-5.383 12-12S18.616 0 12 0zm0 1.144c5.995 0 10.856 4.86 10.856 10.856 0 5.995-4.86 10.856-10.856 10.856-5.996 0-10.856-4.86-10.856-10.856C1.144 6.004 6.004 1.144 12 1.144zM8.37 5.868a6.707 6.707 0 0 0-.423.005c-.983.056-1.573.517-1.735 1.472-.115.665-.096 1.348-.143 2.017-.013.35-.05.697-.115 1.038-.134.609-.397.798-1.016.83a2.65 2.65 0 0 0-.244.042v1.463c1.126.055 1.278.452 1.37 1.629.033.429-.013.858.015 1.287.018.406.073.808.156 1.2.259 1.075 1.307 1.435 2.575 1.218v-1.283c-.203 0-.383.005-.558 0-.43-.013-.591-.12-.632-.535-.056-.535-.042-1.08-.075-1.62-.064-1.001-.175-1.988-1.153-2.625.503-.37.868-.812.983-1.398.083-.41.134-.821.166-1.237.028-.415-.023-.84.014-1.25.06-.665.102-.937.9-.91.12 0 .235-.017.369-.027v-1.31c-.16 0-.31-.004-.454-.006zm7.593.009a4.247 4.247 0 0 0-.813.06v1.274c.245 0 .434 0 .623.005.328.004.577.13.61.494.032.332.031.669.064 1.006.065.669.101 1.347.217 2.007.102.544.475.95.941 1.283-.817.549-1.057 1.333-1.098 2.215-.023.604-.037 1.213-.069 1.822-.028.554-.222.734-.78.748-.157.004-.31.018-.484.028v1.305c.327 0 .627.019.927 0 .932-.055 1.495-.507 1.68-1.412.078-.498.124-1 .138-1.504.032-.461.028-.927.074-1.384.069-.715.397-1.01 1.112-1.057a.972.972 0 0 0 .199-.046v-1.463c-.12-.014-.204-.027-.291-.032-.536-.023-.804-.203-.937-.71a5.146 5.146 0 0 1-.152-.993c-.037-.618-.033-1.241-.074-1.86-.08-1.192-.794-1.753-1.887-1.786zm-6.89 5.28a.844.844 0 0 0-.083 1.684h.055a.83.83 0 0 0 .877-.78v-.046a.845.845 0 0 0-.83-.858zm2.911 0a.808.808 0 0 0-.834.78c0 .027 0 .05.004.078 0 .503.342.826.859.826.507 0 .826-.332.826-.853-.005-.503-.342-.836-.855-.831zm2.963 0a.861.861 0 0 0-.876.835c0 .47.378.849.849.849h.009c.425.074.853-.337.881-.83.023-.457-.392-.854-.863-.854z"/></svg></span><span>Swagger / OpenAPI</span></li>
+        <li><span class="skill-icon"><svg viewBox="0 0 24 24" fill="#ff6c37" aria-hidden="true"><path d="M13.527.099C6.955-.744.942 3.9.099 10.473c-.843 6.572 3.8 12.584 10.373 13.428 6.573.843 12.587-3.801 13.428-10.374C24.744 6.955 20.101.943 13.527.099zm2.471 7.485a.855.855 0 0 0-.593.25l-4.453 4.453-.307-.307-.643-.643c4.389-4.376 5.18-4.418 5.996-3.753zm-4.863 4.861l4.44-4.44a.62.62 0 1 1 .847.903l-4.699 4.125-.588-.588zm.33.694l-1.1.238a.06.06 0 0 1-.067-.032.06.06 0 0 1 .01-.073l.645-.645.512.512zm-2.803-.459l1.172-1.172.879.878-1.979.426a.074.074 0 0 1-.085-.039.072.072 0 0 1 .013-.093zm-3.646 6.058a.076.076 0 0 1-.069-.083.077.077 0 0 1 .022-.046h.002l.946-.946 1.222 1.222-2.123-.147zm2.425-1.256a.228.228 0 0 0-.117.256l.203.865a.125.125 0 0 1-.211.117h-.003l-.934-.934-.294-.295 3.762-3.758 1.82-.393.874.874c-1.255 1.102-2.971 2.201-5.1 3.268zm5.279-3.428h-.002l-.839-.839 4.699-4.125a.952.952 0 0 0 .119-.127c-.148 1.345-2.029 3.245-3.977 5.091zm3.657-6.46l-.003-.002a1.822 1.822 0 0 1 2.459-2.684l-1.61 1.613a.119.119 0 0 0 0 .169l1.247 1.247a1.817 1.817 0 0 1-2.093-.343zm2.578 0a1.714 1.714 0 0 1-.271.218h-.001l-1.207-1.207 1.533-1.533c.661.72.637 1.832-.054 2.522zM18.855 6.05a.143.143 0 0 0-.053.157.416.416 0 0 1-.053.45.14.14 0 0 0 .023.197.141.141 0 0 0 .084.03.14.14 0 0 0 .106-.05.691.691 0 0 0 .087-.751.138.138 0 0 0-.194-.033z"/></svg></span><span>Postman</span></li>
+        <li><span class="skill-icon"><svg viewBox="0 0 24 24" fill="#ff4b4b" aria-hidden="true"><path d="M16.673 11.32l6.862-3.618c.233-.136.554.12.442.387L20.463 17.1zm-8.556-.229l3.473-5.187c.203-.328.578-.316.793-.028l7.886 11.75zm-3.375 7.25c-.28 0-.835-.284-.993-.716l-3.72-9.46c-.118-.331.139-.614.48-.464l19.474 10.306c-.149.147-.453.337-.72.334z"/></svg></span><span>Streamlit</span></li>
+      </ul>
+    </div>
+    <div class="skill-box box-data">
+      <h3>Analytics</h3>
+      <ul>
+        <li><span class="skill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#2f6fdb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><span>SQL</span></li>
+        <li><span class="skill-icon"><svg viewBox="0 0 24 24" fill="#3776ab" aria-hidden="true"><path d="M11.858 0c-.978.005-1.913.088-2.736.234C6.7.662 6.26 1.558 6.26 3.21v2.182h5.725v.727H4.111c-1.664 0-3.121 1-3.577 2.903-.526 2.181-.549 3.542 0 5.82.407 1.694 1.379 2.902 3.043 2.902h1.969v-2.616c0-1.89 1.635-3.557 3.576-3.557h5.72c1.591 0 2.862-1.31 2.862-2.91v-5.45c0-1.553-1.309-2.718-2.863-2.977A18 18 0 0 0 11.858 0M8.762 1.755c.591 0 1.074.491 1.074 1.095 0 .601-.483 1.087-1.074 1.087A1.08 1.08 0 0 1 7.688 2.85c0-.604.48-1.095 1.074-1.095m9.656 4.364v2.543c0 1.971-1.671 3.63-3.577 3.63H9.122c-1.566 0-2.862 1.34-2.862 2.91v5.452c0 1.551 1.349 2.464 2.862 2.91 1.813.532 3.55.628 5.72 0 1.44-.418 2.862-1.258 2.862-2.91V18.47h-5.719v-.727h8.582c1.664 0 2.284-1.16 2.862-2.903.598-1.793.573-3.518 0-5.819-.41-1.656-1.196-2.903-2.862-2.903zm-3.216 13.807a1.08 1.08 0 0 1 1.074 1.088c0 .604-.48 1.094-1.074 1.094-.592 0-1.075-.49-1.075-1.094 0-.601.483-1.088 1.075-1.088"/></svg></span><span>Python</span></li>
+      </ul>
+    </div>
   </div>
 </section>
 
 <!-- CONTACT -->
 <section id="contact" style="border-bottom:none;">
-  <div class="section-head"><p class="eyebrow">Get in touch</p></div>
+  <h2 class="section-title">Get in touch</h2>
   <div class="contact-inner">
-    <h2 class="contact-headline">Let's build something that matters.</h2>
+    <h3 class="contact-headline">Let's build something that matters.</h3>
     <p class="contact-sub">
       I'd like to hear from teams building AI products and the platforms under them, especially in payments and fintech.
     </p>
@@ -1028,5 +954,187 @@
   })();
 </script>
 
+<dialog class="proj-dialog" id="project-v-arm" aria-label="V-ARM">
+<button type="button" class="proj-close" aria-label="Close" autofocus>×</button>
+<div class="case-card">
+      <div class="case-preview">
+        <div class="spotlight-panel">
+          <p class="spotlight-eyebrow">V-ARM (Visa AR Manager) · Visa's B2B virtual card payments platform</p>
+          <div class="spotlight-figure">
+            <div class="spotlight-num">$17.8M</div>
+            <div class="spotlight-cap">in virtual card transaction volume, V-ARM's first month</div>
+          </div>
+          <div class="spotlight-grid">
+            <div class="strip-stat">
+              <div class="strip-num">50%</div>
+              <div class="strip-label">less localization effort</div>
+            </div>
+            <div class="strip-stat">
+              <div class="strip-num">3 mo</div>
+              <div class="strip-label">to full capability</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="case-details">
+        <div>
+          <span class="case-status"><span class="status-dot"></span>Shipped @ Visa</span>
+          <h3 class="case-title">V-ARM (Visa AR Manager): B2B Virtual Card Payments</h3>
+          <p class="case-tagline">Commercial Money Movement Solutions · translated product requirements into the integration contracts and APIs that launched V-ARM.</p>
+        </div>
+        <div class="case-framework">
+          <div class="step outcome"><div class="step-label">Problem</div><p>Launching a B2B virtual card platform meant turning issuing and acquiring bank requirements into integration contracts and APIs that issuers, processors, and engineering could build against, while two separate schedule risks threatened the launch date.</p></div>
+          <div class="step"><div class="step-label">Solution</div><p>Flagged a 20% throughput loss early enough to ship a phased MVP on time, then recovered a one-month security delay by restructuring sequential work into parallel execution across Engineering and Cybersecurity. Later rebuilt localization as a configuration-driven framework to unlock the European launch.</p></div>
+          <div class="step outcome"><div class="step-label">Outcome</div><p>$17.8M in first-month virtual card volume · on-time launch despite two schedule risks · 2 new markets with zero code changes</p></div>
+        </div>
+        <div class="case-insight"><div><strong>PM insight:</strong> Owned the requirements-to-API translation layer end-to-end, and protected the launch date twice: by catching risk early, and by renegotiating how the team would deliver, not whether.</div></div>
+        <div class="case-tags">
+          <span class="tag">Enterprise B2B</span>
+          <span class="tag">Fintech</span>
+          <span class="tag">API Design</span>
+          <span class="tag">Cross-functional Leadership</span>
+          <a class="tag tag-link" href="https://usa.visa.com/about-visa/newsroom/press-releases.releaseId.20026.html" target="_blank" rel="noopener">Visa press release ↗</a>
+          <a class="tag tag-link" href="https://developer.visa.com/docs/visa-ar-manager" target="_blank" rel="noopener">Developer docs ↗</a>
+        </div>
+      </div>
+    </div>
+</dialog>
+<dialog class="proj-dialog" id="project-dispute-classifier" aria-label="Dispute Classifier">
+<button type="button" class="proj-close" aria-label="Close" autofocus>×</button>
+<div class="case-card">
+      <div class="case-preview">
+        <img src="dispute-classifier-demo.gif" alt="B2B Payments Dispute Classifier Demo" class="case-gif">
+      </div>
+      <div class="case-details">
+        <div>
+          <span class="case-status"><span class="status-dot"></span>Self-built · Shipped</span>
+          <h3 class="case-title">B2B Payments Dispute Classifier</h3>
+          <p class="case-tagline">Triage assistant for bank dispute analysts: AI that recommends, never decides alone.</p>
+        </div>
+        <div class="case-framework">
+          <div class="step"><div class="step-label">Problem</div><p>Dispute analysts read unstructured dispute text and cross-reference resolution playbooks case by case, and different analysts classify the same dispute differently.</p></div>
+          <div class="step"><div class="step-label">Solution</div><p>Built a triage assistant that classifies a dispute into 5 categories, suggests a resolution path, and flags possible regulatory review. The model returns a score, but the tiers are set in code, not by the model: HIGH at 90%+, MEDIUM at 75–89%, LOW below 75%. The prompt defines what evidence earns each band. Every result goes to an analyst, and LOW cases are marked for mandatory full review.</p></div>
+          <div class="step outcome"><div class="step-label">Outcome</div><p>≤15 seconds per case across 30 timed test disputes · one pass returns category, reasoning, resolution path, and regulatory flag · the analyst makes every call</p></div>
+        </div>
+        <div class="case-insight"><div><strong>PM insight:</strong> The real product call is where to draw the lines. A model that's right most of the time needs a different workflow than one that's almost always right, so the thresholds live in code where I can tune them against test cases, and the prompt spells out what earns each band. Known weak spots, like novel scams and contradictory evidence, are listed in the README instead of hidden.</div></div>
+        <div class="case-tags">
+          <span class="tag">Next.js</span>
+          <span class="tag">Gemini API</span>
+          <span class="tag">TypeScript</span>
+          <span class="tag">Tailwind CSS</span>
+          <a class="tag tag-link" href="https://payment-dispute-classifier.vercel.app" target="_blank" rel="noopener">Live demo ↗</a>
+          <a class="tag tag-link" href="https://github.com/nrikmr-builds/payment-dispute-classifier" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+    </div>
+</dialog>
+<dialog class="proj-dialog" id="project-payment-parser" aria-label="Payment Parser">
+<button type="button" class="proj-close" aria-label="Close" autofocus>×</button>
+<div class="case-card">
+      <div class="case-preview">
+        <img src="payment-parser-demo.gif" alt="Payment Instruction Parser Demo" class="case-gif">
+      </div>
+      <div class="case-details">
+        <div>
+          <span class="case-status"><span class="status-dot"></span>Self-built · Shipped</span>
+          <h3 class="case-title">Payment Instruction Parser</h3>
+          <p class="case-tagline">Extracts structured payment data from messy .txt and .eml emails with confidence scores.</p>
+        </div>
+        <div class="case-framework">
+          <div class="step"><div class="step-label">Problem</div><p>Finance teams receive payment instructions through messy email threads, forwarded invoices, and informal reminders. Manual extraction risks missing due dates, vendors, or payment methods.</p></div>
+          <div class="step"><div class="step-label">Solution</div><p>Built a finance tool that accepts email uploads, extracts structured payment instructions via LLM structured outputs, and stores results in PostgreSQL for review and audit.</p></div>
+          <div class="step outcome"><div class="step-label">Outcome</div><p>Reduces manual data entry · handles multiple payments per email · audit-ready extraction history</p></div>
+        </div>
+        <div class="case-insight"><div><strong>PM insight:</strong> Rooted in email-parsing work on V-ARM at Visa. I wrote up the model-vs-rules trade-off, including the added cost and latency per email, and chose a hybrid: the model extracts, plain code validates dates and payment methods, and every payment carries its source excerpt and a confidence score so a reviewer can check it.</div></div>
+        <div class="case-tags">
+          <span class="tag">Python</span>
+          <span class="tag">FastAPI</span>
+          <span class="tag">Streamlit</span>
+          <span class="tag">PostgreSQL</span>
+          <a class="tag tag-link" href="https://payment-instruction-parser.vercel.app" target="_blank" rel="noopener">Live demo ↗</a>
+          <a class="tag tag-link" href="https://github.com/nrikmr-builds/payment-instruction-parser" target="_blank" rel="noopener">GitHub ↗</a>
+          <a class="tag tag-link" href="https://github.com/nrikmr-builds/payment-instruction-parser/blob/main/docs/tradeoffs.md" target="_blank" rel="noopener">Trade-off write-up ↗</a>
+        </div>
+      </div>
+    </div>
+</dialog>
+<dialog class="proj-dialog" id="project-prd-reviewer" aria-label="PRD Reviewer">
+<button type="button" class="proj-close" aria-label="Close" autofocus>×</button>
+<div class="case-card">
+      <div class="case-preview">
+        <img src="prd-reviewer-demo.gif" alt="PRD Quality Reviewer Demo" class="case-gif">
+      </div>
+      <div class="case-details">
+        <div>
+          <span class="case-status"><span class="status-dot"></span>Self-built · Shipped</span>
+          <h3 class="case-title">PRD Quality Reviewer</h3>
+          <p class="case-tagline">Scores a PRD (pasted, or uploaded as PDF, DOCX, or Markdown) against the SMART framework, with reasoning and a suggested fix for each criterion.</p>
+        </div>
+        <div class="case-framework">
+          <div class="step"><div class="step-label">Problem</div><p>PRD quality varies widely, from precise, data-driven documents to vague wishlists. Unclear requirements turn into rework once engineering starts, and there's no fast, consistent first-pass check.</p></div>
+          <div class="step"><div class="step-label">Solution</div><p>Built a Gemini-based reviewer that scores a PRD 0–100 on each of the 5 SMART criteria and returns the reasoning and a suggested fix for each. Tested it on 5 sample PRDs written to range from poor to excellent.</p></div>
+          <div class="step outcome"><div class="step-label">Outcome</div><p>Per-criterion scores and fixes in seconds · live demo · 5 sample PRDs of known quality in the repo</p></div>
+        </div>
+        <div class="case-insight"><div><strong>PM insight:</strong> A public, single-model take on a problem I worked on at Visa, where two other engineers and I built a 6-agent BRD review tool that cut review from 2 hours to 2 minutes. What carried over: the scoring rubric matters as much as the model.</div></div>
+        <div class="case-tags">
+          <span class="tag">Next.js</span>
+          <span class="tag">Gemini API</span>
+          <span class="tag">TypeScript</span>
+          <span class="tag">Tailwind CSS</span>
+          <a class="tag tag-link" href="https://prd-quality-reviewer.vercel.app" target="_blank" rel="noopener">Live demo ↗</a>
+          <a class="tag tag-link" href="https://github.com/nrikmr-builds/prd-quality-reviewer" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+    </div>
+</dialog>
+<dialog class="proj-dialog" id="project-intelligence-hub" aria-label="Product Intelligence Hub">
+<button type="button" class="proj-close" aria-label="Close" autofocus>×</button>
+<div class="case-card">
+      <div class="case-preview">
+        <img src="intelligence-hub-demo.gif" alt="Product Intelligence Hub Demo" class="case-gif">
+      </div>
+      <div class="case-details">
+        <div>
+          <span class="case-status"><span class="status-dot"></span>Team build · PNC case competition</span>
+          <h3 class="case-title">Product Intelligence Hub</h3>
+          <p class="case-tagline">2026 Tepper Tech Innovation Challenge (CMU), sponsored by PNC · an AI decision-support tool for the Product Owners who run PNC's consumer deposit products.</p>
+        </div>
+        <div class="case-framework">
+          <div class="step"><div class="step-label">Problem</div><p>PNC asked MBA teams to design an AI-powered Product Ownership framework. Its deposit Product Owners must balance growth, risk, and compliance, with data spread across many systems. A PO tracking Checking, Savings, and CD KPIs can see a number is low, but not whether it's behind <em>pace</em>, by how much, or which customers could close the gap.</p></div>
+          <div class="step"><div class="step-label">Solution</div><p>Wrote the product spec and scaffolded the app around one shared data model, so every page derives status, gap, and opportunity from the same numbers. Built the Portfolio Overview: pace-based status, a prompt bar that turns plain-English questions into focused dashboards, and saved views. For the demo, the prompt bar runs on keyword rules so it works offline; a real model can replace one function without changing anything that calls it. A teammate built the per-product opportunity pages on top.</p></div>
+          <div class="step outcome"><div class="step-label">Outcome</div><p>Live demo on GitHub Pages · at-risk KPI flagged from pace (79.2% of expected) · segments sized from history, not guesses</p></div>
+        </div>
+        <div class="case-insight"><div><strong>PM insight:</strong> The brief stressed human oversight in a regulated bank, so the AI surfaces insights and the Product Owner decides. The spec banned prescriptive copy like "Recommended" or "You should", and kept three easily-confused numbers apart: pace gap, still needed, and incremental beyond current pace.</div></div>
+        <div class="case-tags">
+          <span class="tag">React</span>
+          <span class="tag">TypeScript</span>
+          <span class="tag">Vite</span>
+          <span class="tag">Tailwind CSS</span>
+          <a class="tag tag-link" href="https://nrikmr-builds.github.io/cmu-case-comp-2026/" target="_blank" rel="noopener">Live demo ↗</a>
+          <a class="tag tag-link" href="https://github.com/nrikmr-builds/cmu-case-comp-2026" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+    </div>
+</dialog>
+<script>
+  // Each project has its own link (#project-<name>); the panel follows the address.
+  (function () {
+    function sync() {
+      var target = location.hash.indexOf('#project-') === 0 && document.getElementById(location.hash.slice(1));
+      document.querySelectorAll('.proj-dialog').forEach(function (d) { if (d !== target && d.open) d.close(); });
+      if (target && !target.open) target.showModal();
+    }
+    document.querySelectorAll('.proj-dialog').forEach(function (d) {
+      d.querySelector('.proj-close').addEventListener('click', function () { d.close(); });
+      d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
+      d.addEventListener('close', function () {
+        if (location.hash === '#' + d.id) history.replaceState(null, '', location.pathname + location.search + '#projects');
+      });
+    });
+    window.addEventListener('hashchange', sync);
+    sync();
+  })();
+</script>
 </body>
 </html>
