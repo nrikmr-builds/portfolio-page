@@ -1,7 +1,7 @@
 // Vercel serverless function: records visitor metadata for the daily digest email.
 // Requires Upstash Redis env vars (KV_REST_API_URL, KV_REST_API_TOKEN).
 
-const { PENDING_KEY, MAX_PENDING, STATS_KEY, laDay, classifySource, redis } = require('./_lib');
+const { PENDING_KEY, MAX_PENDING, STATS_KEY, laDay, classifySource, locationUncertain, redis } = require('./_lib');
 
 const BOT_PATTERN = /bot|crawl|spider|slurp|preview|facebookexternalhit|embedly|quora|pinterest|vercel|headless|lighthouse|pagespeed|curl|wget|python|axios|node-fetch/i;
 
@@ -56,9 +56,11 @@ module.exports = async (req, res) => {
     ip: (h['x-forwarded-for'] || '').split(',')[0].trim(),
     ua: clip(ua, 400),
   };
+  visit.locationUncertain = locationUncertain(visit.timeZone, h['x-vercel-ip-timezone']);
 
   // Dashboard counts: US state only (no city), outside the US is one bucket.
-  const state = visit.country === 'US' && /^[A-Z]{2}$/.test(visit.region) ? visit.region : 'non-US';
+  const ipState = visit.country === 'US' && /^[A-Z]{2}$/.test(visit.region) ? visit.region : 'non-US';
+  const state = visit.locationUncertain ? 'uncertain' : ipState;
   const statsField = `${laDay()}|${state}|${classifySource(visit.referrer, visit.src)}`;
 
   try {

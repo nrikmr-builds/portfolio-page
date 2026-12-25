@@ -62,6 +62,15 @@ async function redis(commands) {
   return results.map((res) => res.result);
 }
 
+// True when the browser's time zone and the IP's time zone have different UTC offsets
+// today, which suggests a VPN, proxy or traveler. Unknown or invalid zones are not flagged.
+function locationUncertain(browserZone, ipZone, at = new Date()) {
+  if (!browserZone || !ipZone) return false;
+  const offset = (timeZone) => new Intl.DateTimeFormat('en-US', { timeZone, timeZoneName: 'longOffset' })
+    .formatToParts(at).find((p) => p.type === 'timeZoneName').value;
+  try { return offset(browserZone) !== offset(ipZone); } catch { return false; }
+}
+
 const esc = (v) =>
   String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -82,4 +91,4 @@ async function sendEmail({ subject, html }) {
   if (!r.ok) throw new Error(`Resend error ${r.status}: ${await r.text()}`);
 }
 
-module.exports = { PENDING_KEY, MAX_PENDING, STATS_KEY, TZ, laDay, classifySource, redis, esc, sendEmail };
+module.exports = { PENDING_KEY, MAX_PENDING, STATS_KEY, TZ, laDay, classifySource, locationUncertain, redis, esc, sendEmail };

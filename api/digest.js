@@ -21,7 +21,7 @@ function sourceOf(v) {
 }
 
 function renderDigest(visits) {
-  const place = (v) => [v.city, v.region, v.country].filter(Boolean).join(', ') || 'Unknown';
+  const place = (v) => ([v.city, v.region, v.country].filter(Boolean).join(', ') || 'Unknown') + (v.locationUncertain ? ' (location uncertain)' : '');
   const list = (pairs) => pairs.map(([k, c]) => `${esc(k)} <span style="color:#6c6153">(${c})</span>`).join(' · ') || '—';
 
   const rows = visits.map((v) => `
@@ -38,7 +38,7 @@ function renderDigest(visits) {
       <h2 style="margin:0 0 4px;font-size:18px">nripeshthebuilder.com · daily visits</h2>
       <p style="margin:0 0 16px;color:#6c6153">${esc(laDate())} · visits since the last digest (9pm–9pm Pacific)</p>
       <p style="margin:0 0 6px"><strong>${visits.length}</strong> visit${visits.length === 1 ? '' : 's'}</p>
-      <p style="margin:0 0 6px"><strong>Top locations:</strong> ${list(topCounts(visits.map((v) => [v.city, v.country].filter(Boolean).join(', '))))}</p>
+      <p style="margin:0 0 6px"><strong>Top locations:</strong> ${list(topCounts(visits.map((v) => (v.locationUncertain ? 'Location uncertain' : [v.city, v.country].filter(Boolean).join(', ')))))}</p>
       <p style="margin:0 0 6px"><strong>Top sources:</strong> ${list(topCounts(visits.map((v) => sourceOf(v))))}</p>
       <p style="margin:0 0 16px"><strong>Devices:</strong> ${list(topCounts(visits.map((v) => v.device)))}</p>
       <table cellpadding="6" style="border-collapse:collapse;width:100%;font-size:13px">
