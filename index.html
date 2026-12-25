@@ -1035,20 +1035,34 @@
         <div>
           <span class="case-status"><span class="status-dot"></span>Shipped @ Visa</span>
           <h3 class="case-title">V-ARM (Visa AR Manager): B2B Virtual Card Payments</h3>
-          <p class="case-tagline">Commercial Money Movement Solutions · translated product requirements into the integration contracts and APIs that launched V-ARM.</p>
+          <p class="case-tagline">Commercial Money Movement Solutions · the integration contracts and APIs that launched V-ARM.</p>
+        </div>
+        <div class="case-insight"><div><strong>My contributions</strong>
+          <ul style="margin:8px 0 0; padding-left:18px;">
+            <li>Turned issuing and acquiring bank requirements, along with Product's, into integration contracts, and built the APIs that process the payment.</li>
+            <li>Adapted V-ARM for European clients: led multi-currency parsing (including GBP and EUR) and document extraction, and helped rebuild localization as a configuration-driven framework, cutting localization effort 50% and supporting 2 new markets with configuration changes only.</li>
+            <li>Load-tested field configurations, tracked field count against processing speed, and recommended the phased launch.</li>
+            <li>Led the malware-scanning integration for email attachments across teams in Singapore, Austin and Atlanta, recovering a one-month security delay by running work in parallel.</li>
+          </ul></div></div>
+        <div style="border-top:2px solid currentColor; padding-top:16px;">
+          <span class="case-status"><span class="status-dot"></span>Highlight decision</span>
+          <h4 style="margin:10px 0 4px; font-size:17px;">The call that shaped our launch</h4>
+          <p class="case-tagline">One of many trade-offs I worked through on V-ARM, and a critical one: it affected both the launch date and our anchor clients.</p>
         </div>
         <div class="case-framework">
-          <div class="step outcome"><div class="step-label">Problem</div><p>Launching a B2B virtual card platform meant turning issuing and acquiring bank requirements into integration contracts and APIs that issuers, processors, and engineering could build against, while two separate schedule risks threatened the launch date.</p></div>
-          <div class="step"><div class="step-label">Solution</div><p>Flagged a 20% throughput loss early enough to ship a phased MVP on time, then recovered a one-month security delay by restructuring sequential work into parallel execution across Engineering and Cybersecurity. Later rebuilt localization as a configuration-driven framework to unlock the European launch.</p></div>
-          <div class="step outcome"><div class="step-label">Outcome</div><p>$17.8M in first-month virtual card volume · on-time launch despite two schedule risks · 2 new markets with zero code changes</p></div>
+          <div class="step"><div class="step-label">Banks' need</div><p>Banks' payables and receivables systems sent templated emails with invoices attached. Processing them took manual work, so V-ARM reads the email, extracts the payment details, matches the invoice and authorizes the charge, generating a one-time virtual card if the email has none.</p></div>
+          <div class="step outcome"><div class="step-label">The decision</div><p>Ahead of launch, Product asked for 30 new invoice fields at once, each tied to a customer need. These weren't just any clients: they were our anchor clients. Ship all 30, or phase them?</p></div>
+          <div class="step"><div class="step-label">My advice</div><p>Launch with 15, let Product pick which ones, and ship the other 15 in the next release.</p></div>
+          <div class="step"><div class="step-label">Why</div><p>My load tests showed that adding all 30 at once cost 20% throughput. A slower product or a late launch risked losing those anchor clients. Phasing protected both the launch date and those relationships, while delivering the fields they needed first.</p></div>
+          <div class="step outcome"><div class="step-label">Result</div><p>The MVP shipped on time with 15 fields, giving V-ARM its foothold with those anchor clients. All 30 were live within 3 months of launch.</p></div>
         </div>
-        <div class="case-insight"><div><strong>PM insight:</strong> Owned the requirements-to-API translation layer end-to-end, and protected the launch date twice: by catching risk early, and by renegotiating how the team would deliver, not whether.</div></div>
         <div class="case-tags">
           <span class="tag">Enterprise B2B</span>
           <span class="tag">Fintech</span>
           <span class="tag">API Design</span>
           <span class="tag">Cross-functional Leadership</span>
-          <a class="tag tag-link" href="https://usa.visa.com/about-visa/newsroom/press-releases.releaseId.20026.html" target="_blank" rel="noopener">Visa press release ↗</a>
+          <a class="tag tag-link" href="https://usa.visa.com/about-visa/newsroom/press-releases.releaseId.20026.html" target="_blank" rel="noopener">Press release: pilot, 2023 ↗</a>
+          <a class="tag tag-link" href="https://usa.visa.com/about-visa/newsroom/press-releases.releaseId.22471.html" target="_blank" rel="noopener">Press release: expansion, 2026 ↗</a>
           <a class="tag tag-link" href="https://developer.visa.com/docs/visa-ar-manager" target="_blank" rel="noopener">Developer docs ↗</a>
         </div>
       </div>
