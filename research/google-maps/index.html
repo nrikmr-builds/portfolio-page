@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<script>
+  // Light by day, dark from 5pm to 6am in the visitor's local time.
+  // A manual toggle lasts for the current visit only.
+  (function () {
+    var t = null;
+    try { t = sessionStorage.getItem('theme'); } catch (e) {}
+    if (t !== 'light' && t !== 'dark') {
+      var h = new Date().getHours();
+      t = (h >= 17 || h < 6) ? 'dark' : 'light';
+    }
+    document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
+<!-- Vercel Web Analytics + Speed Insights (served by Vercel; no-ops when opened locally) -->
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="/_vercel/speed-insights/script.js"></script>
+<script>
+  // Visit notification: one beacon per browser session, sent to /api/visit (emails the site owner).
+  // Visit the site once with ?me=1 to stop notifications for your own browser (?me=0 to undo).
+  // A ?src= tag (or utm_source / utm_campaign) says which post or application a visit came from.
+  // It is read once, then removed from the address bar so a copied link doesn't carry it.
+  (function () {
+    try {
+      var p = new URLSearchParams(location.search);
+      var src = p.get('src') || [p.get('utm_source'), p.get('utm_campaign')].filter(Boolean).join('-');
+      if (src) sessionStorage.setItem('visitSrc', src);
+      var changed = false;
+      ['src', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (k) {
+        if (p.has(k)) { p.delete(k); changed = true; }
+      });
+      if (changed && history.replaceState) {
+        var qs = p.toString();
+        history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
+      }
+    } catch (e) {}
+  })();
+  (function () {
+    try {
+      var q = new URLSearchParams(location.search).get('me');
+      if (q === '1') localStorage.setItem('skipVisitPing', '1');
+      if (q === '0') localStorage.removeItem('skipVisitPing');
+      if (localStorage.getItem('skipVisitPing') === '1') return;
+      if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') return;
+      if (navigator.webdriver || sessionStorage.getItem('visitPinged')) return;
+      sessionStorage.setItem('visitPinged', '1');
+      var data = JSON.stringify({
+        path: location.pathname + location.hash,
+        referrer: document.referrer,
+        src: sessionStorage.getItem('visitSrc') || '',
+        screen: screen.width + '×' + screen.height,
+        language: navigator.language,
+        timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone
+      });
+      var blob = new Blob([data], { type: 'application/json' });
+      if (!(navigator.sendBeacon && navigator.sendBeacon('/api/visit', blob))) {
+        fetch('/api/visit', { method: 'POST', body: data, headers: { 'Content-Type': 'application/json' }, keepalive: true });
+      }
+    } catch (e) {}
+  })();
+</script>
+<title>Google Maps in the Gemini era | Nripesh Kumar</title>
+<meta name="description" content="A customer and market analysis of Google Maps, with a 10-cafe check on how recent its details are.">
+<meta property="og:title" content="Google Maps in the Gemini era | Nripesh Kumar">
+<meta property="og:description" content="Can Gemini make Maps the place people ask, before general AI assistants do?">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --font-sans:     ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --bg:            #fbf7ef;
+    --surface:       #ffffff;
+    --surface-sunk:  #f3ecdd;
+    --text:          #1c1710;
+    --text-muted:    #6c6153;
+    --border:        #e7dfcd;
+    --accent:        #c2551c;
+    --accent-ink:    #fffdf9;
+    --accent-tint:   #f6e3d2;
+    --accent-tint-border: #ecd3b8;
+    --shadow-sm:     0 1px 2px rgba(28, 23, 16, 0.04);
+    --shadow-lg:     0 20px 48px -22px rgba(28, 23, 16, 0.25);
+    --radius-lg:     18px;
+    --radius-md:     12px;
+    --radius-full:   999px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg:           #16120b;
+      --surface:      #1e1911;
+      --surface-sunk: #251e13;
+      --text:         #f3eee3;
+      --text-muted:   #a89980;
+      --border:       #362c1c;
+      --accent:       #e8935a;
+      --accent-ink:   #1b1611;
+      --accent-tint:  #332512;
+      --accent-tint-border: #4a3419;
+      --shadow-lg:    0 20px 48px -22px rgba(0, 0, 0, 0.65);
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --bg:           #16120b;
+    --surface:      #1e1911;
+    --surface-sunk: #251e13;
+    --text:         #f3eee3;
+    --text-muted:   #a89980;
+    --border:       #362c1c;
+    --accent:       #e8935a;
+    --accent-ink:   #1b1611;
+    --accent-tint:  #332512;
+    --accent-tint-border: #4a3419;
+    --shadow-lg:    0 20px 48px -22px rgba(0, 0, 0, 0.65);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-sans);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 16.6px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    transition: background 0.25s ease, color 0.25s ease;
+  }
+
+  .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px; font-weight: 500;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 48px;
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: var(--font-sans);
+    font-size: 16.6px; font-weight: 700;
+    color: var(--text); text-decoration: none;
+    letter-spacing: -0.01em;
+  }
+  .nav-right { display: flex; align-items: center; gap: 28px; }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a {
+    font-family: var(--font-sans);
+    font-size: 14.6px; font-weight: 600; color: var(--text-muted);
+    text-decoration: none; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  .theme-toggle {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 36px; height: 36px; border-radius: var(--radius-full);
+    border: 1px solid var(--border); background: var(--surface);
+    color: var(--text-muted); cursor: pointer;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .theme-toggle:hover { color: var(--accent); border-color: var(--accent); }
+  .theme-toggle svg { width: 16px; height: 16px; }
+  .theme-toggle .sun { display: none; }
+  :root[data-theme="dark"] .theme-toggle .moon { display: none; }
+  :root[data-theme="dark"] .theme-toggle .sun { display: block; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .theme-toggle .moon { display: none; }
+    :root:not([data-theme="light"]) .theme-toggle .sun { display: block; }
+  }
+
+  /* ── BUTTONS ── */
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 13px 26px; border-radius: var(--radius-full);
+    font-family: var(--font-sans);
+    font-size: 15.1px; font-weight: 700; text-decoration: none;
+    transition: all 0.18s; cursor: pointer; border: 1px solid transparent;
+  }
+  .btn-primary {
+    background: var(--accent); color: var(--accent-ink);
+    box-shadow: 0 10px 24px -10px color-mix(in srgb, var(--accent) 60%, transparent);
+  }
+  .btn-primary:hover { transform: translateY(-1px); filter: brightness(1.05); }
+  .btn-outline {
+    background: var(--surface); color: var(--text);
+    border-color: var(--border);
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+
+  
+  main { max-width: 760px; margin: 0 auto; padding: 64px 24px 80px; }
+  h1 { font-size: clamp(32px,5vw,46px); font-weight: 600; line-height: 1.12; margin: 12px 0 16px; }
+  h2 { font-size: 23px; font-weight: 600; margin: 48px 0 14px; }
+  p { margin-bottom: 14px; } .muted { color: var(--text-muted); font-size: 14px; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit,minmax(190px,1fr)); gap: 14px; margin: 28px 0; }
+  .stats div { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 18px; }
+  .stats strong { display: block; font-size: 28px; color: var(--accent); }
+  .row { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; font-size: 14px; }
+  .row span { flex: 0 0 210px; } .row i { display: block; height: 14px; background: var(--accent); border-radius: 4px; }
+  .row i.old { background: var(--border); } .row b { font-size: 13px; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  @media (max-width: 600px) { nav { padding: 14px 20px; } .row span { flex-basis: 120px; } }
+
+  main { max-width: 760px; }
+  .work { font-weight: 600; } .box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 20px 22px; margin-top: 24px; }
+  .box p:last-child { margin: 0; } .box strong { color: var(--accent); }
+  h2 { color: var(--accent); }
+  h1 { text-wrap: balance; } section.two { margin-top: 24px; } section.two > div:last-child { margin-top: 12px; }
+  figure { margin: 8px auto 0; max-width: 320px; } figure img { width: 100%; border-radius: var(--radius-md); }
+  @media (min-width: 1000px) {
+    main { max-width: 1080px; }
+    .box.sum { display: grid; grid-template-columns: repeat(4,1fr); gap: 24px; } .box.sum p { margin: 0; } .box.sum strong { display: block; }
+    section.two { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+    section.two h2 { margin-top: 48px; }
+    section.one { max-width: 760px; }
+  }
+</style>
+</head>
+<body>
+<nav><a class="nav-logo" href="/">Nripesh Kumar</a><div class="nav-right"><a class="btn btn-outline" href="/#product-thinking">Back to portfolio</a></div></nav>
+<main>
+  <div class="eyebrow">Product thinking · Google Maps</div>
+  <h1>From map to assistant: Google Maps in the Gemini era</h1>
+  <p>Can Gemini make Maps the place people ask, before general AI assistants do?</p>
+  <p class="work">3-minute summary · 11-page full report · 58 sources</p>
+  <p><a class="btn btn-primary" href="/research/google-maps/google-maps-report.pdf" download>Download the full report (PDF)</a></p>
+  <div class="box sum">
+    <p><strong>Problem:</strong> I can't tell how recent a cafe's hours are.</p>
+    <p><strong>Evidence:</strong> none of 10 cafes I checked showed when regular hours were last updated.</p>
+    <p><strong>Proposal:</strong> show a "last updated" date on each detail.</p>
+    <p><strong>Success measure:</strong> more listings with correct hours, without losing requests for directions.</p>
+  </div>
+  <section class="two">
+    <div><h2>What's changing</h2>
+    <p>People are starting to ask AI tools where to go. In one US survey, use of AI for local recommendations rose from 6% to 45% in a year. Maps is answering with Gemini and Ask Maps, and a short answer shows less of the evidence behind it.</p></div>
+    <div><div class="row"><span>Google, reviews, 2025</span><i class="old" style="width:51.46%"></i><b>83%</b></div><div class="row"><span>Google, reviews, 2026</span><i class="" style="width:44.02%"></i><b>71%</b></div><div class="row"><span>Apple Maps, reviews, 2025</span><i class="old" style="width:8.68%"></i><b>14%</b></div><div class="row"><span>Apple Maps, reviews, 2026</span><i class="" style="width:16.74%"></i><b>27%</b></div><div class="row"><span>AI tools, recommendations, 2025</span><i class="old" style="width:3.7199999999999998%"></i><b>6%</b></div><div class="row"><span>AI tools, recommendations, 2026</span><i class="" style="width:27.9%"></i><b>45%</b></div>
+  <p class="muted">US only. Source: BrightLocal Local Consumer Review Survey 2026 (1,002 US adults). The pairs answer different questions.</p></div>
+  </section>
+  <section class="two">
+    <div><h2>What I checked</h2>
+    <p>I searched "cafe" in Google Maps and checked the first 10 results, not counting sponsored ones. None showed when its regular hours were last updated. 6 of the 10 first menu photos were more than six months old. This does not show the details were wrong. It shows a visitor can't easily tell.</p></div>
+    <figure><img src="/research/google-maps/images/5-hours.png" alt="A cafe's hours in Google Maps with no last-updated date"><figcaption class="muted">Hours with no date. Cafe name blurred.</figcaption></figure>
+  </section>
+  <section class="one">
+    <h2>What to build</h2>
+    <p>Show when the menu, hours and other details were last updated. Put today's hours up front and guide the visitor to the door.</p>
+    <h2>How to test it</h2>
+    <p>Ask owners in one small group of listings to confirm their hours, and show the date. Compare with a matching group. Success means wrong hours fall by at least a third, and requests for directions drop by no more than 2%.</p>
+    <h2>Why it matters for growth</h2>
+    <table><tr><th>Opening</th><th>Why an old detail costs more</th></tr>
+    <tr><td>In-car</td><td>A driver can't stop to check.</td></tr>
+    <tr><td>AI agents</td><td>People get an answer without seeing its source.</td></tr>
+    <tr><td>South Korea visitors</td><td>They have little local knowledge to spot errors.</td></tr></table>
+    <p class="muted">My analysis. The 10-cafe check did not test these three settings.</p>
+    <h2>What could go wrong</h2>
+    <p>Owners may confirm hours without checking them. An old date may turn people away from a good business. That is why the test measures actual accuracy and watches requests for directions.</p>
+    <h2>My take</h2>
+    <p>The assistant people trust will be the one that is right about whether the door is open.</p>
+    <p style="margin-top:32px"><a class="btn btn-primary" href="/research/google-maps/google-maps-report.pdf" download>Download the full report (PDF)</a></p>
+    <p class="muted">Figures and product status as of November 2026; screenshot and cafe check from 25 and 26 December 2026. Researched with AI-assisted tools; figures are cited in the full report.</p>
+  </section>
+</main>
+</body>
+</html>
