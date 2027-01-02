@@ -672,6 +672,84 @@
   .rot.live .rot-item.leaving { animation: rot-out 0.4s ease-in both; }
   @keyframes rot-in  { from { opacity: 0; transform: translateY(60%); clip-path: inset(-0.3em 100% -0.3em 0); } to { opacity: 1; transform: none; clip-path: inset(-0.3em 0); } }
   @keyframes rot-out { from { opacity: 1; transform: none; clip-path: inset(-0.3em 0); } to { opacity: 0; transform: translateY(-60%); clip-path: inset(-0.3em 0 -0.3em 100%); } }
+
+  /* ══ PREMIUM LAYER ══ */
+  :root[data-theme="dark"] { --text-muted:#bcae96; }
+  nav, section, section.hero, section.stat-strip, footer { padding-inline:max(48px, calc((100% - 1180px) / 2)); }
+  .hero { max-width:none; }
+  .section-title, .section-intro h2 { letter-spacing:-0.03em; }
+
+  /* animated nav highlight (Motion Primitives style) */
+  .nav-links { position:relative; gap:4px; }
+  .nav-links a { position:relative; z-index:1; padding:7px 12px; }
+  .nav-pill { position:absolute; top:50%; left:0; height:32px; margin-top:-16px; border-radius:999px; background:var(--accent-tint); opacity:0; transition:transform .25s, width .25s, opacity .2s; pointer-events:none; }
+
+  /* hero: halo behind the photo, shiny headline */
+  .hero { grid-template-columns:320px 1fr; gap:72px; position:relative; }
+  .hero-photo { box-shadow:0 30px 70px -30px color-mix(in srgb, var(--accent) 55%, transparent); }
+  .rot-item { background:linear-gradient(100deg, var(--accent) 40%, color-mix(in srgb, var(--accent) 35%, #fff) 50%, var(--accent) 60%) 0 0 / 250% 100%; -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .rot .rot-item.active { animation:shine 5s linear infinite; }
+  .rot.live .rot-item.active { animation:rot-in .55s cubic-bezier(.2,.7,.2,1) both, shine 5s linear infinite; }
+  @keyframes shine { from { background-position:120% 0; } to { background-position:-30% 0; } }
+
+  /* glass surfaces + cursor spotlight (Aceternity / React Bits style) */
+  .stat-strip .strip-stat, .proj-card, .edu-card, .pub-card, .feature, .exp-item {
+    background:color-mix(in srgb, var(--surface) 78%, transparent);
+  }
+  .stat-strip .strip-stat { border:1px solid var(--border); border-radius:var(--radius-lg); padding:22px 24px; }
+  .spot { position:relative; }
+  .spot::after { content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; opacity:0; transition:opacity .3s;
+    background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%), color-mix(in srgb, var(--accent) 16%, transparent), transparent 65%); }
+  .spot:hover::after { opacity:1; }
+
+  /* project bento: 2 large + 3 */
+  .proj-grid { grid-template-columns:repeat(6,minmax(0,1fr)); }
+  .proj-card { grid-column:span 2; }
+  .proj-card:nth-child(-n+2) { grid-column:span 3; }
+  .proj-thumb { padding:16px 16px 0; background:var(--surface-sunk); }
+  .proj-thumb img { border-radius:10px 10px 0 0; box-shadow:0 12px 30px -12px rgba(0,0,0,.35); transition:transform .5s, filter .3s; }
+  .proj-thumb .proj-figure { border-radius:10px 10px 0 0; }
+  .proj-card:hover img { transform:scale(1.03); }
+  :root[data-theme="dark"] .proj-thumb img { filter:brightness(.86); }
+  :root[data-theme="dark"] .proj-card:hover img { filter:none; }
+
+  /* featured case study + border beam (libraries.dev style) */
+  .feature { display:grid; grid-template-columns:1.4fr 1fr; gap:48px; align-items:center; padding:44px; border:1px solid var(--border); border-radius:24px; }
+  .feature h3 { font-size:26px; letter-spacing:-0.02em; margin-bottom:18px; }
+  .feature p { color:var(--text-muted); margin-top:8px; }
+  .feature p strong { color:var(--text); }
+  .feature .feature-meta { margin:20px 0; font-size:14px; }
+  .feature-figure { text-align:center; }
+  .feature-figure b { display:block; font-size:112px; line-height:1; letter-spacing:-0.05em; color:var(--accent); }
+  .feature-figure span { display:block; max-width:24ch; margin:12px auto 0; color:var(--text-muted); }
+  @property --beam { syntax:'<angle>'; inherits:false; initial-value:0deg; }
+  .beam::before { content:""; position:absolute; inset:-1px; border-radius:inherit; padding:1.5px; pointer-events:none;
+    background:conic-gradient(from var(--beam), transparent 0 78%, var(--accent) 92%, transparent 100%);
+    -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude;
+    animation:beam 7s linear infinite; }
+  @keyframes beam { to { --beam:360deg; } }
+
+  /* experience: cards, readable line length */
+  .exp-list { gap:16px; }
+  .exp-item, .exp-item:first-child, .exp-item:last-child { padding:30px; border:1px solid var(--border); border-radius:var(--radius-lg); grid-template-columns:220px minmax(0,78ch); }
+  .exp-bullets li { font-size:15.6px; }
+
+  @media (min-width:900px) { .rot-item { white-space:nowrap; } }
+  .skill-icon { background:var(--accent-tint); border-color:var(--accent-tint-border); }
+  .skill-icon svg { stroke:var(--accent); }
+
+  @media (max-width:980px) {
+    .proj-card, .proj-card:nth-child(-n+2) { grid-column:span 3; }
+    .feature { grid-template-columns:1fr; gap:28px; padding:28px; }
+  }
+  @media (max-width:860px) { .hero { grid-template-columns:200px 1fr; gap:40px; } }
+  @media (max-width:680px) {
+    nav, section, section.hero, section.stat-strip, footer { padding-inline:20px; }
+    .hero { grid-template-columns:minmax(0,1fr); gap:28px; }
+    .proj-card, .proj-card:nth-child(-n+2) { grid-column:1 / -1; }
+    .exp-item, .exp-item:first-child, .exp-item:last-child { grid-template-columns:1fr; padding:22px; }
+    .feature-figure b { font-size:84px; }
+  }
 </style>
 </head>
 <body>
@@ -769,13 +847,18 @@
 <!-- EXPERIENCE -->
 <section id="product-thinking">
   <h2 class="section-title">Product Thinking</h2>
-  <p style="max-width:62ch"><strong>Google Maps: can you trust what it tells you?</strong></p>
-  <p style="max-width:62ch;margin-top:10px"><strong>Problem:</strong> I can't tell how recent a cafe's hours are.<br>
-  <strong>Evidence:</strong> none of 10 cafes I checked showed when regular hours were last updated.<br>
-  <strong>Proposal:</strong> show a "last updated" date on each detail.<br>
-  <strong>Success measure:</strong> more listings with correct hours, without losing requests for directions.</p>
-  <p style="margin-top:14px">3-minute summary · 11-page full report · 58 sources</p>
-  <p style="margin-top:18px"><a class="btn btn-outline" href="/research/google-maps">Read my case study</a></p>
+  <div class="feature beam spot">
+    <div>
+      <h3>Google Maps: can you trust what it tells you?</h3>
+      <p><strong>Problem:</strong> I can't tell how recent a cafe's hours are.</p>
+      <p><strong>Evidence:</strong> none of 10 cafes I checked showed when regular hours were last updated.</p>
+      <p><strong>Proposal:</strong> show a "last updated" date on each detail.</p>
+      <p><strong>Success measure:</strong> more listings with correct hours, without losing requests for directions.</p>
+      <p class="feature-meta">3-minute summary · 11-page full report · 58 sources</p>
+      <a class="btn btn-primary" href="/research/google-maps">Read my case study</a>
+    </div>
+    <div class="feature-figure"><b>0/10</b><span>cafes showed when regular hours were last updated</span></div>
+  </div>
 </section>
 
 <section id="experience">
@@ -891,7 +974,7 @@
 <!-- STACK -->
 <!-- PUBLICATIONS -->
 <section id="publications">
-  <h2 class="section-title">Publications</h2>
+  <h2 class="section-title">AI/ML Research Publications</h2>
   <div class="pub-grid">
     <a class="pub-card" href="https://academic.oup.com/mnras/article/498/3/3817/5897369" target="_blank" rel="noopener"><span class="eyebrow">MNRAS · Journal · 2020</span><strong>Assessing the performance of LTE and NLTE synthetic stellar spectra in a machine learning framework</strong><span>Monthly Notices of the Royal Astronomical Society</span><span class="pub-foot"><b>4th of 6 authors</b><em>Read paper ↗</em></span></a>
     <a class="pub-card" href="https://ieeexplore.ieee.org/document/9277360/" target="_blank" rel="noopener"><span class="eyebrow">IEEE ICCCS · Conference · 2020</span><strong>Attention-based Sequential Generative Conversational Agent</strong><span>5th International Conference on Computing, Communication and Security</span><span class="pub-foot"><b>First author</b><em>Read paper ↗</em></span></a>
@@ -1378,6 +1461,26 @@
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
+})();
+</script>
+<script>
+(function () {
+  document.querySelectorAll('.stat-strip .strip-stat, .proj-card, .edu-card, .pub-card, .exp-item, .feature').forEach(function (el) {
+    el.classList.add('spot');
+    el.addEventListener('pointermove', function (e) {
+      var r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+  var list = document.querySelector('.nav-links'); if (!list) return;
+  var pill = document.createElement('li'); pill.className = 'nav-pill'; pill.setAttribute('aria-hidden', 'true'); list.appendChild(pill);
+  list.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('pointerenter', function () {
+      pill.style.width = a.offsetWidth + 'px'; pill.style.transform = 'translateX(' + a.offsetLeft + 'px)'; pill.style.opacity = '1';
+    });
+  });
+  list.addEventListener('pointerleave', function () { pill.style.opacity = '0'; });
 })();
 </script>
 </body>
