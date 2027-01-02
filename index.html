@@ -68,7 +68,7 @@
   })();
 </script>
 <title>Nripesh Kumar | Product Manager</title>
-<meta name="description" content="Portfolio of Nripesh Kumar: Senior Software Engineer at Visa turned UCLA Anderson MBA candidate. Helped launch Visa's B2B virtual card platform; builds AI prototypes for payments and enterprise workflows, each with a live demo and code.">
+<meta name="description" content="Portfolio of Nripesh Kumar: Senior Software Engineer at Visa turned UCLA Anderson MBA candidate. Helped launch Visa's B2B virtual card platform; builds AI prototypes for enterprise workflows, each with a live demo and code.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
@@ -750,11 +750,40 @@
     .exp-item, .exp-item:first-child, .exp-item:last-child { grid-template-columns:1fr; padding:22px; }
     .feature-figure b { font-size:84px; }
   }
+
+  /* ══ QUIET ELEGANCE ══ */
+  .proj-grid { display:grid; grid-template-columns:1fr; gap:0; }
+  .proj-card, .proj-card:nth-child(-n+2) { grid-column:auto; display:grid; grid-template-columns:1.15fr 1fr; gap:56px; align-items:center; padding:48px 0; background:none; border:0; border-top:1px solid var(--border); border-radius:0; overflow:visible; }
+  .proj-card:hover, .proj-card:focus-visible { transform:none; box-shadow:none; }
+  .proj-thumb { aspect-ratio:16/10; padding:0; border:1px solid var(--border); border-radius:var(--radius-lg); background:var(--surface-sunk); }
+  .proj-thumb img, .proj-thumb .proj-figure { border-radius:0; box-shadow:none; }
+  .proj-card:hover img { transform:none; }
+  .proj-figure { background:var(--surface-sunk); color:var(--text); }
+  .proj-body { padding:0; gap:12px; font-size:16.5px; }
+  .proj-body small { font-size:13px; letter-spacing:.04em; }
+  .proj-body strong { font-size:26px; line-height:1.25; letter-spacing:-.015em; font-weight:600; }
+  .proj-body em { margin:10px 0 0; }
+  .steps { padding-left:20px; font-size:16px; line-height:1.55; }
+  .steps li + li { margin-top:8px; }
+  .steps li::marker { color:var(--accent); font-weight:600; }
+  .walk-foot { margin-top:10px; font-size:13px; color:var(--text-muted); }
+  /* section map (the rail is a <nav>, so undo the top bar's styles) */
+  nav.scroll-rail { position:fixed; top:0; bottom:0; left:22px; right:auto; width:0; padding:0; background:none; border:0; backdrop-filter:none; -webkit-backdrop-filter:none; z-index:40; justify-content:flex-start; }
+  @media (max-width:1279px) { nav.scroll-rail { display:none; } }
+  .scroll-rail .stop { position:absolute; left:-12px; width:24px; height:24px; margin-top:-12px; display:grid; place-items:center; pointer-events:auto; text-decoration:none; }
+  .scroll-rail .stop::before { content:""; width:7px; height:7px; border-radius:50%; background:var(--bg); border:1px solid color-mix(in srgb, var(--accent) 70%, transparent); transition:transform .2s, background .2s; }
+  .scroll-rail .stop:hover::before, .scroll-rail .stop:focus-visible::before { background:var(--accent); transform:scale(1.35); }
+  .scroll-rail .stop span { position:absolute; left:32px; top:50%; transform:translate(-4px,-50%); white-space:nowrap; font-size:12.5px; font-weight:500; padding:4px 12px; border-radius:999px; background:var(--surface); border:1px solid var(--border); color:var(--text); opacity:0; pointer-events:none; transition:opacity .2s, transform .2s; }
+  .scroll-rail .stop:hover span, .scroll-rail .stop:focus-visible span { opacity:1; transform:translate(0,-50%); }
+  .scroll-rail .mark { pointer-events:none; z-index:1; }
+  .edu-card.current { position:relative; border-color:var(--accent); background:color-mix(in srgb, var(--accent-tint) 45%, var(--surface)); }
+  .edu-card .now { position:absolute; top:-12px; left:26px; font-size:12px; font-weight:600; letter-spacing:.04em; padding:3px 12px; border-radius:999px; background:var(--accent); color:var(--accent-ink); }
+  @media (max-width:860px) { .proj-card, .proj-card:nth-child(-n+2) { grid-column:auto; grid-template-columns:1fr; gap:22px; padding:32px 0; } .proj-body strong { font-size:22px; } }
 </style>
 </head>
 <body>
 
-<div class="scroll-rail" aria-hidden="true"><div class="line"></div><div class="mark" id="railMark">NK</div></div>
+<nav class="scroll-rail" aria-label="Page sections"><div class="line" aria-hidden="true"></div><a class="stop" href="#top" style="top:13.00%"><span>Home</span></a><a class="stop" href="#about" style="top:23.29%"><span>About</span></a><a class="stop" href="#projects" style="top:33.57%"><span>Projects</span></a><a class="stop" href="#product-thinking" style="top:43.86%"><span>Product Thinking</span></a><a class="stop" href="#experience" style="top:54.14%"><span>Experience</span></a><a class="stop" href="#education" style="top:64.43%"><span>Education</span></a><a class="stop" href="#publications" style="top:74.71%"><span>Publications</span></a><a class="stop" href="#contact" style="top:85.00%"><span>Contact</span></a><div class="mark" id="railMark" aria-hidden="true">NK</div></nav>
 <div class="ambient" aria-hidden="true"><span></span><span></span><span></span></div>
 
 <!-- NAV -->
@@ -799,7 +828,7 @@
   <h2 class="section-title strip-title">By the numbers</h2>
   <div class="strip-stat">
     <div class="strip-num">4+</div>
-    <div class="strip-label">Years in fintech engineering</div>
+    <div class="strip-label">Years in software engineering at Visa</div>
   </div>
   <div class="strip-stat">
     <div class="strip-num">$17.8M</div>
@@ -823,7 +852,7 @@
     <div class="about-body">
       <p>I spent four years as a Senior Software Engineer at <strong>Visa</strong>, helping launch Visa Accounts Receivable Manager (V-ARM), Visa's B2B virtual card payments platform.</p>
       <p>Before that, I earned an <strong>M.S. in Computer Science (ML specialization) from Columbia University</strong> and a <strong>B.Tech. in CS from NIT Trichy</strong>. I'm now at <strong>UCLA Anderson's MBA program</strong> to make the full transition into product management.</p>
-      <p>Now I build <strong>AI prototypes for payments and enterprise workflows</strong>, each with a live demo and code. For each one I write down the calls that matter in AI products: which model and why, what it costs, how sure it has to be before anyone acts on it, and what a person still owns.</p>
+      <p>Now I build <strong>AI prototypes for enterprise workflows</strong>, each with a live demo and code. For each one I write down the calls that matter in AI products: which model and why, what it costs, how sure it has to be before anyone acts on it, and what a person still owns.</p>
     </div>
   </div>
 </section>
@@ -832,15 +861,14 @@
 <section id="projects">
   <div class="section-intro">
     <h2>Products I've built, from problem to shipped solution</h2>
-    <p>Open a card to see the user problem, the product calls I made, and the result. The first is V-ARM, which I helped launch as an engineer at Visa. The next three are AI prototypes I built solo, with live demos and code. The last is a team build for a case competition, where the AI is simulated.</p>
   </div>
 
   <div class="proj-grid">
-  <a class="proj-card" href="#project-v-arm"><span class="proj-thumb"><span class="proj-figure"><b>$17.8M</b><small>first-month volume, V-ARM</small></span></span><span class="proj-body"><span class="case-status"><span class="status-dot"></span>Shipped @ Visa</span><strong>V-ARM</strong><span>APIs behind Visa’s B2B payments launch; $17.8M first-month volume across the product</span><em>View case study →</em></span></a>
-  <a class="proj-card" href="#project-dispute-classifier"><span class="proj-thumb"><img src="dispute-classifier-demo.gif" alt="" loading="lazy"></span><span class="proj-body"><span class="case-status"><span class="status-dot"></span>Self-built</span><strong>Dispute Classifier</strong><span>AI suggests, the analyst decides; ≤15s across 30 test disputes</span><em>View case study →</em></span></a>
-  <a class="proj-card" href="#project-payment-parser"><span class="proj-thumb"><img src="payment-parser-demo.gif" alt="" loading="lazy"></span><span class="proj-body"><span class="case-status"><span class="status-dot"></span>Self-built</span><strong>Payment Parser</strong><span>Turns messy emails into payment records a person can check</span><em>View case study →</em></span></a>
-  <a class="proj-card" href="#project-prd-reviewer"><span class="proj-thumb"><img src="prd-reviewer-demo.gif" alt="" loading="lazy"></span><span class="proj-body"><span class="case-status"><span class="status-dot"></span>Self-built</span><strong>PRD Reviewer</strong><span>Scores a PRD on SMART criteria and suggests fixes</span><em>View case study →</em></span></a>
-  <a class="proj-card" href="#project-intelligence-hub"><span class="proj-thumb"><img src="intelligence-hub-demo.gif" alt="" loading="lazy"></span><span class="proj-body"><span class="case-status"><span class="status-dot"></span>Team build</span><strong>Product Intelligence Hub</strong><span>Team case-competition dashboard where the Product Owner makes the call</span><em>View case study →</em></span></a>
+  <a class="proj-card" href="#project-v-arm"><span class="proj-thumb"><span class="proj-figure"><b>$17.8M</b><small>first-month volume, V-ARM</small></span></span><span class="proj-body"><small>V-ARM · Shipped at Visa</small><strong>Helping businesses get paid by virtual card</strong><span>I built the APIs behind the launch of Visa’s business payments product.</span><em>See how it works →</em></span></a>
+  <a class="proj-card" href="#project-dispute-classifier"><span class="proj-thumb"><img src="dispute-classifier-demo.gif" alt="" loading="lazy"></span><span class="proj-body"><small>Dispute Classifier · Self-built</small><strong>Sorting payment complaints, with a person in charge</strong><span>An assistant that suggests how to handle a disputed card payment.</span><em>See how it works →</em></span></a>
+  <a class="proj-card" href="#project-payment-parser"><span class="proj-thumb"><img src="payment-parser-demo.gif" alt="" loading="lazy"></span><span class="proj-body"><small>Payment Parser · Self-built</small><strong>Turning messy payment emails into a tidy list</strong><span>Who to pay, how much and how, pulled out of ordinary email.</span><em>See how it works →</em></span></a>
+  <a class="proj-card" href="#project-prd-reviewer"><span class="proj-thumb"><img src="prd-reviewer-demo.gif" alt="" loading="lazy"></span><span class="proj-body"><small>PRD Reviewer · Self-built</small><strong>Grading a product plan and suggesting fixes</strong><span>A quick first review before a team starts building.</span><em>See how it works →</em></span></a>
+  <a class="proj-card" href="#project-intelligence-hub"><span class="proj-thumb"><img src="intelligence-hub-demo.gif" alt="" loading="lazy"></span><span class="proj-body"><small>Product Intelligence Hub · Team build</small><strong>Showing a bank team which goals are slipping</strong><span>A team case-competition dashboard for a bank’s deposit products.</span><em>See how it works →</em></span></a>
 </div>
 </section>
 
@@ -928,7 +956,7 @@
   <h2 class="section-title">Education</h2>
   <div class="edu-grid">
 
-    <div class="edu-card">
+    <div class="edu-card current"><span class="now">Currently here</span>
       <div>
         <div class="org-logo"><img class="logo-light" src="logos/ucla-anderson.svg" alt="UCLA Anderson School of Management logo" loading="lazy"><img class="logo-dark" src="logos/ucla-anderson-dark.svg" alt="UCLA Anderson School of Management logo" loading="lazy"></div>
         <p class="exp-period">2026 → Jun 2028</p>
@@ -1058,7 +1086,7 @@
   <div class="contact-inner">
     <h3 class="contact-headline">Let's build something that matters.</h3>
     <p class="contact-sub">
-      I'd like to hear from teams building AI products and the platforms under them, especially in payments and fintech.
+      I'd like to hear from teams building AI products and the platforms under them.
     </p>
     <div class="contact-links">
       <a href="mailto:nrikmr88@g.ucla.edu" class="btn btn-primary">nrikmr88@g.ucla.edu</a>
@@ -1168,7 +1196,7 @@
 <div class="case-card">
       <div class="case-preview">
         <img src="dispute-classifier-demo.gif" alt="B2B Payments Dispute Classifier Demo" class="case-gif">
-      </div>
+      </div><div class="captions"><ol class="steps"><li>A customer says goods never arrived. An analyst enters the details.</li><li>The AI names the kind of complaint and says how sure it is. Here it is only 65% sure, so a person must check.</li><li>It suggests next steps. The analyst makes the call.</li></ol></div>
       <div class="case-details">
         <div>
           <span class="case-status"><span class="status-dot"></span>Self-built · Shipped</span>
@@ -1197,7 +1225,7 @@
 <div class="case-card">
       <div class="case-preview">
         <img src="payment-parser-demo.gif" alt="Payment Instruction Parser Demo" class="case-gif">
-      </div>
+      </div><div class="captions"><ol class="steps"><li>Start with an email that asks for one or more payments.</li><li>Upload it, and the tool reads it.</li><li>Each payment comes out as a tidy record with a confidence score, ready for a person to check.</li></ol></div>
       <div class="case-details">
         <div>
           <span class="case-status"><span class="status-dot"></span>Self-built · Shipped</span>
@@ -1227,7 +1255,7 @@
 <div class="case-card">
       <div class="case-preview">
         <img src="prd-reviewer-demo.gif" alt="PRD Quality Reviewer Demo" class="case-gif">
-      </div>
+      </div><div class="captions"><ol class="steps"><li>Paste in a product plan.</li><li>Get a score out of 100 and a short verdict.</li><li>See why, and what to fix.</li></ol></div>
       <div class="case-details">
         <div>
           <span class="case-status"><span class="status-dot"></span>Self-built · Shipped</span>
@@ -1256,7 +1284,7 @@
 <div class="case-card">
       <div class="case-preview">
         <img src="intelligence-hub-demo.gif" alt="Product Intelligence Hub Demo" class="case-gif">
-      </div>
+      </div><div class="captions"><ol class="steps"><li>One page shows which goals are on track and which are slipping.</li><li>It shows how far behind a goal is.</li><li>It shows which customer groups could close the gap. The product owner decides.</li></ol><p class="walk-foot">Figures are illustrative and the AI is simulated.</p></div>
       <div class="case-details">
         <div>
           <span class="case-status"><span class="status-dot"></span>Team build · PNC case competition</span>
@@ -1306,7 +1334,7 @@
     var mark = document.getElementById('railMark');
 
     // 1. Rail mark follows scroll progress: top = 13% + progress * 72% of the viewport
-    if (mark && !reduce) {
+    if (false) { // replaced by the section map
       var ticking = false;
       var place = function () {
         var max = document.documentElement.scrollHeight - window.innerHeight;
@@ -1397,7 +1425,7 @@
 
   var LOOK = {
     //        count, size range, fall speed (px/s), colors on light / dark
-    winter: { n: 45, r: [3, 7],     v: [18, 40], light: ['#8fabc4'], dark: ['#ffffff'] },
+    winter: { n: 16, r: [3, 5],     v: [12, 24], light: ['#8fabc4'], dark: ['#ffffff'] },
     spring: { n: 22, r: [3, 6],     v: [20, 36], light: ['#e79ab0'], dark: ['#f2b8c6'] },
     summer: { n: 18, r: [1.5, 2.5], v: [-12, -4], light: ['#c98a12'], dark: ['#ffd66b'] },
     autumn: { n: 16, r: [4, 7],     v: [24, 44], light: ['#c2551c', '#b8860b', '#8c4a22'], dark: ['#e8935a', '#d9a93f', '#b96a3c'] }
@@ -1437,7 +1465,7 @@
       x.save();
       x.translate(q.x, q.y);
       x.fillStyle = theme[q.k % theme.length];
-      x.globalAlpha = season === 'summer' ? 0.2 + 0.6 * Math.abs(Math.sin(q.p * 1.5)) : 0.7;
+      x.globalAlpha = season === 'summer' ? 0.2 + 0.6 * Math.abs(Math.sin(q.p * 1.5)) : 0.4;
       x.rotate(q.p * q.spin);
       x.beginPath();
       if (season === 'spring') x.ellipse(0, 0, q.r, q.r * 0.6, 0, 0, 6.28);
@@ -1481,6 +1509,29 @@
     });
   });
   list.addEventListener('pointerleave', function () { pill.style.opacity = '0'; });
+})();
+</script>
+<script>
+(function () {
+  var mark = document.getElementById('railMark'), stops = document.querySelectorAll('.scroll-rail .stop');
+  if (!mark || !stops.length) return;
+  var secs = Array.prototype.map.call(stops, function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+  var queued = false;
+  function place() {
+    queued = false;
+    var tops = secs.map(function (s) { return s.getBoundingClientRect().top + window.scrollY; });
+    var y = window.scrollY + window.innerHeight * 0.3, last = secs.length - 1, i = 0;
+    while (i < last && y >= tops[i + 1]) i++;
+    if (window.scrollY <= 0) { i = 0; }
+    if (window.scrollY >= document.documentElement.scrollHeight - window.innerHeight - 2) { i = last; }
+    mark.style.top = (13 + i * 72 / last) + '%';
+    stops.forEach(function (a, k) { if (k === i) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  }
+  function queue() { if (!queued) { queued = true; requestAnimationFrame(place); } }
+  window.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', queue);
+  window.addEventListener('load', queue);
+  place();
 })();
 </script>
 </body>
